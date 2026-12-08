@@ -113,10 +113,12 @@ function renderStages() {
   stages.forEach(stage => {
     const card = document.createElement('div');
     card.className = `stage-card ${collected.has(stage.id) ? 'solved' : ''}`;
+    const solved = collected.has(stage.id);
     card.innerHTML = `
       <div style="font-size: 4rem;">${stage.emoji}</div>
-      <h3>${stage.year}</h3>
-      <p>${collected.has(stage.id) ? '✅ COLLECTED' : 'Click to investigate!'}</p>
+      <h3>${solved ? stage.title : 'Mystery Toy'}</h3>
+      <p>${stage.year}</p>
+      <p>${solved ? '✅ COLLECTED' : 'Click to investigate!'}</p>
     `;
     card.onclick = () => openStage(stage);
     container.appendChild(card);
@@ -128,9 +130,12 @@ function openStage(stage) {
   const modal = document.getElementById('modal');
   const body = document.getElementById('modal-body');
   const isSolved = collected.has(stage.id);
+  const heading = isSolved
+    ? `${stage.emoji} ${stage.title} (${stage.year})`
+    : `${stage.emoji} Mystery Toy (${stage.year})`;
 
   body.innerHTML = `
-    <h2>${stage.emoji} ${stage.title} (${stage.year})</h2>
+    <h2>${heading}</h2>
     ${isSolved ? `<p><strong>ALREADY COLLECTED!</strong></p><p>${stage.blurb}</p>` : `
       <p><strong>Clues:</strong></p>
       <ul>${stage.clues.map(c => `<li>${c}</li>`).join('')}</ul>

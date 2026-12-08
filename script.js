@@ -289,7 +289,7 @@ function updateLevelUI() {
     status.textContent = "Pick Easy, Medium, or Hard to begin.";
   } else {
     const level = LEVELS[difficulty];
-    status.textContent = `${level.label} trail selected — ${level.lives} lives, clues drip every 10 seconds.`;
+    status.textContent = `${level.label} selected — ${level.lives} lives, clues drip every 10 seconds.`;
   }
   updateLivesDisplay();
 }
@@ -434,9 +434,9 @@ function bragLine(result) {
   const level = LEVELS[difficulty]?.label || "Unknown";
   const time = formatDuration(huntElapsedMs());
   if (result === "win") {
-    return `I survived ${level} on Rudolph's Toy Rebellion (Pride of the North Pole) — ${stages.length}/${stages.length} toys in ${time} with ${lives} life${lives === 1 ? "" : "ves"} left!`;
+    return `I survived ${level} on Rudolph's Toy Rebellion — ${stages.length}/${stages.length} toys in ${time} with ${lives} life${lives === 1 ? "" : "ves"} left! Mad Toy Store Dash complete!`;
   }
-  return `The rival herd got me on ${level} in Rudolph's Toy Rebellion — ${collected.size}/${stages.length} toys in ${time}. Rematch on the rock.`;
+  return `The other reindeer got me on ${level} in Rudolph's Toy Rebellion — ${collected.size}/${stages.length} toys in ${time}. Rematch in aisle 12.`;
 }
 
 function showBrag(result, reason) {
@@ -446,14 +446,14 @@ function showBrag(result, reason) {
   const line = bragLine(result);
   const title =
     result === "win"
-      ? "🌅 PRIDE RESTORED!"
-      : "❄️ HERD SCATTERED";
+      ? "🎉 REBELLION COMPLETE!"
+      : "💀 GAME OVER";
   const subtitle =
     result === "win"
-      ? "You gathered every toy under the Christmas savannah sky."
+      ? "You collected every toy before the other reindeer could stop you."
       : reason === "timeout"
-        ? "Out of lives after a timeout. The rival reindeer took the ridge."
-        : "Out of lives. Rudolph is watching from Sleigh Rock.";
+        ? "Out of lives after a timeout. The mall elves are disappointed."
+        : "Out of lives. Rudolph is judging you from the parking lot.";
 
   body.innerHTML = `
     <h2>${title}</h2>
@@ -679,16 +679,16 @@ function setupMusic() {
   toggle.onclick = () => {
     if (music.paused) {
       music.play();
-      toggle.textContent = "🔇 MUTE THE HERD";
+      toggle.textContent = "🔇 MUTE THE CHAOS";
     } else {
       music.pause();
-      toggle.textContent = "🔊 UNMUTE THE HERD";
+      toggle.textContent = "🔊 UNMUTE THE CHAOS";
     }
   };
 }
 
 function addFlyingElements() {
-  const emojis = ["🦌", "🎄", "🦁", "🌅", "❄️", "🎁", "✨", "🎄", "🦌", "🌟", "🧣", "🦁"];
+  const emojis = ["🦌", "🎄", "🎁", "❄️", "⭐", "🛒", "🧸", "🎮", "🛷", "🔔", "🧦", "✨"];
   for (let i = 0; i < 15; i++) {
     const el = document.createElement("div");
     el.className = "flying";

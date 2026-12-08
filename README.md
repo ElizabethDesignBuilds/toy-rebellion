@@ -1,6 +1,6 @@
-# Rudolph's Toy Rebellion - Pride of the North Pole
+# Rudolph's Toy Rebellion - Mad Toy Store Dash
 
-Interactive timed scavenger hunt for the MAXX Potential Tack-a-Thon (Reindeer Rebellion 2026), reskinned as a Christmas savannah / reindeer-pride adventure (original look — not affiliated with any film).
+Interactive timed scavenger hunt for the MAXX Potential Tack-a-Thon (Reindeer Rebellion 2026).
 
 ## Features
 - 12 classic 90s toy stages (answers stay hidden until you solve them)
@@ -9,7 +9,7 @@ Interactive timed scavenger hunt for the MAXX Potential Tack-a-Thon (Reindeer Re
 - Clue drip: first clue shows immediately, more unlock every 10 seconds
 - End-screen brag with level, toys, lives left, time, and a copyable boast
 - Progress saved in the browser
-- Christmas savannah visual theme: sunset skies, gold trail UI, snowfall, reindeer pride energy
+- 90s Christmas toy-store copy with a warm holiday visual theme
 
 ## How to play
 1. Pick **Easy**, **Medium**, or **Hard**

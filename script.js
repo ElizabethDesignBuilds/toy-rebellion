@@ -19,7 +19,8 @@ const stages = [
     ],
     answer: "tickle me elmo",
     altAnswers: ["elmo", "tickle elmo"],
-    blurb: "Tickle Me Elmo was THE toy of 1996. People waited in lines for hours and fights broke out in stores. Rudolph is still traumatized by the laughter."
+    blurb: "Tickle Me Elmo was THE toy of 1996. People waited in lines for hours and fights broke out in stores. Rudolph is still traumatized by the laughter.",
+    paOpen: "Cleanup in aisle giggle — mystery red fur incoming."
   },
   {
     id: "tamagotchi",
@@ -33,7 +34,8 @@ const stages = [
     ],
     answer: "tamagotchi",
     altAnswers: ["tamagotchi", "digital pet"],
-    blurb: "Tamagotchis took over in 1997. If you neglected yours, it died and you had to start over. Peak 90s responsibility training."
+    blurb: "Tamagotchis took over in 1997. If you neglected yours, it died and you had to start over. Peak 90s responsibility training.",
+    paOpen: "Attention shoppers: a tiny beep just echoed near Electronics."
   },
   {
     id: "furby",
@@ -47,7 +49,8 @@ const stages = [
     ],
     answer: "furby",
     altAnswers: ["furbies"],
-    blurb: "Furbies were the 1998 sensation. They talked, learned words, and freaked people out when they started speaking English. Rudolph suspects they're still plotting."
+    blurb: "Furbies were the 1998 sensation. They talked, learned words, and freaked people out when they started speaking English. Rudolph suspects they're still plotting.",
+    paOpen: "Security to aisle weird — something just whispered back."
   },
   {
     id: "power",
@@ -61,7 +64,8 @@ const stages = [
     ],
     answer: "power rangers",
     altAnswers: ["mighty morphin power rangers", "power ranger"],
-    blurb: "Mighty Morphin Power Rangers exploded in the early 90s. Every kid wanted to be the Red Ranger. The other reindeer still have the action figures hidden."
+    blurb: "Mighty Morphin Power Rangers exploded in the early 90s. Every kid wanted to be the Red Ranger. The other reindeer still have the action figures hidden.",
+    paOpen: "It's morphin' time in aisle action figures."
   },
   {
     id: "beanie",
@@ -75,7 +79,8 @@ const stages = [
     ],
     answer: "beanie babies",
     altAnswers: ["beanie baby", "ty beanie babies"],
-    blurb: "Beanie Babies were a late-90s phenomenon. People thought they'd retire and become valuable. Most are worth almost nothing now. Rudolph is still salty about the Princess bear."
+    blurb: "Beanie Babies were a late-90s phenomenon. People thought they'd retire and become valuable. Most are worth almost nothing now. Rudolph is still salty about the Princess bear.",
+    paOpen: "Collectors stampede reported near the beanbag bin."
   },
   {
     id: "pokemon",
@@ -89,7 +94,8 @@ const stages = [
     ],
     answer: "pokemon",
     altAnswers: ["pokémon", "pokemons", "pokemon cards"],
-    blurb: "Pokémon arrived in the West big-time in 1999. Cards, games, the anime — it was everywhere. Rudolph is still looking for his holographic Charizard."
+    blurb: "Pokémon arrived in the West big-time in 1999. Cards, games, the anime — it was everywhere. Rudolph is still looking for his holographic Charizard.",
+    paOpen: "Gotta check aisle trading cards. Shoppers are evolving."
   },
   {
     id: "pogs",
@@ -103,7 +109,8 @@ const stages = [
     ],
     answer: "pogs",
     altAnswers: ["pog", "milk caps"],
-    blurb: "Pogs (and slammers) were the mid-90s playground obsession. Kids traded them, played for keeps, and got them confiscated constantly. Classic."
+    blurb: "Pogs (and slammers) were the mid-90s playground obsession. Kids traded them, played for keeps, and got them confiscated constantly. Classic.",
+    paOpen: "Slammer alert — milk caps on the loose near Checkout."
   },
   {
     id: "bopit",
@@ -117,7 +124,8 @@ const stages = [
     ],
     answer: "bop it",
     altAnswers: ["bopit", "bop-it"],
-    blurb: "Bop It arrived in 1996 and never shut up. One wrong move and Rudolph's ears are still ringing."
+    blurb: "Bop It arrived in 1996 and never shut up. One wrong move and Rudolph's ears are still ringing.",
+    paOpen: "Bop it. Twist it. Pull it. Preferably not the fire alarm."
   },
   {
     id: "skipit",
@@ -131,7 +139,8 @@ const stages = [
     ],
     answer: "skip-it",
     altAnswers: ["skip it", "skipit"],
-    blurb: "Skip-It turned driveways into orbit paths. The other reindeer used it as training for Christmas Eve."
+    blurb: "Skip-It turned driveways into orbit paths. The other reindeer used it as training for Christmas Eve.",
+    paOpen: "Ankle orbit detected in Outdoor Toys. Mind the shins."
   },
   {
     id: "polly",
@@ -145,7 +154,8 @@ const stages = [
     ],
     answer: "polly pocket",
     altAnswers: ["polly pockets", "pollypocket"],
-    blurb: "Polly Pocket proved bigger was not better. Rudolph still finds tiny shoes in the sleigh."
+    blurb: "Polly Pocket proved bigger was not better. Rudolph still finds tiny shoes in the sleigh.",
+    paOpen: "Micro mansion missing. Check under the register."
   },
   {
     id: "soaker",
@@ -159,7 +169,8 @@ const stages = [
     ],
     answer: "super soaker",
     altAnswers: ["supersoaker", "super soakers"],
-    blurb: "Super Soakers ruled the 90s lawn. Rudolph refuses to pull the sleigh after getting ambushed."
+    blurb: "Super Soakers ruled the 90s lawn. Rudolph refuses to pull the sleigh after getting ambushed.",
+    paOpen: "Wet floor signs to Seasonal — someone pumped it up."
   },
   {
     id: "techdeck",
@@ -173,11 +184,30 @@ const stages = [
     ],
     answer: "tech deck",
     altAnswers: ["techdeck", "tech decks", "fingerboard", "finger board"],
-    blurb: "Tech Decks brought skate culture to your fingertips. Rudolph still cannot land a kickflip."
+    blurb: "Tech Decks brought skate culture to your fingertips. Rudolph still cannot land a kickflip.",
+    paOpen: "Fingerboard demonstration forming near School Supplies."
   }
 ];
 
-const STORAGE_KEY = "toy-rebellion-hunt-v3";
+const STORAGE_KEY = "toy-rebellion-hunt-v4";
+
+const PA_LINES = {
+  boot: "Attention shoppers… Rudolph's Mad Toy Store Dash is now open.",
+  level: (label) => `${label} mode unlocked. Carts to the starting line.`,
+  wrong: [
+    "Nope. That guess just got lost between Layaway and Returns.",
+    "Wrong aisle, shopper. Rudolph is facehoofing.",
+    "Scanner says: try again before security notices."
+  ],
+  timeout: [
+    "Time's up! Closing music started in that aisle.",
+    "Too slow — the reindeer restocked the shelf.",
+    "Buzzer! Please proceed to Lost and Found for your dignity."
+  ],
+  correct: (title) => `Price check on victory — ${title} is coming with us!`,
+  win: "Midnight Madness complete! All toys secured. Please exit through Gift Wrap.",
+  lose: "Store's closing. The other reindeer kept the rest. Rematch tomorrow at open."
+};
 
 let collected = new Set();
 let difficulty = null;
@@ -191,6 +221,9 @@ let cardTimedOut = false;
 let timerId = null;
 let visibleClues = 1;
 let nextClueAt = null;
+let paEnabled = true;
+let polaroidPositions = {};
+let dragState = null;
 
 function maxLives() {
   return difficulty ? LEVELS[difficulty].lives : 0;
@@ -209,6 +242,8 @@ function loadState() {
     huntStartedAt = data.huntStartedAt || null;
     huntFinishedAt = data.huntFinishedAt || null;
     gameOver = Boolean(data.gameOver);
+    polaroidPositions = data.polaroidPositions || {};
+    if (typeof data.paEnabled === "boolean") paEnabled = data.paEnabled;
   } catch {
     // Ignore bad local storage and start fresh.
   }
@@ -223,7 +258,9 @@ function saveState() {
       lives,
       huntStartedAt,
       huntFinishedAt,
-      gameOver
+      gameOver,
+      polaroidPositions,
+      paEnabled
     })
   );
 }
@@ -269,6 +306,40 @@ function ensureHuntStarted() {
   }
 }
 
+function pick(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function announce(message, { speak = true } = {}) {
+  const textEl = document.getElementById("pa-text");
+  const banner = document.getElementById("pa-banner");
+  if (textEl) textEl.textContent = message;
+  if (banner) {
+    banner.classList.remove("pa-flash");
+    void banner.offsetWidth;
+    banner.classList.add("pa-flash");
+  }
+
+  if (!speak || !paEnabled || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(message);
+  utterance.rate = 0.92;
+  utterance.pitch = 0.85;
+  utterance.volume = 0.9;
+  const voices = window.speechSynthesis.getVoices();
+  const preferred =
+    voices.find((v) => /en[-_]US/i.test(v.lang) && /male|daniel|alex|fred|sam/i.test(v.name)) ||
+    voices.find((v) => /en[-_]/i.test(v.lang));
+  if (preferred) utterance.voice = preferred;
+  window.speechSynthesis.speak(utterance);
+}
+
+function updatePaToggle() {
+  const toggle = document.getElementById("pa-toggle");
+  if (!toggle) return;
+  toggle.textContent = paEnabled ? "📢 PA ON" : "🔇 PA OFF";
+}
+
 function updateLivesDisplay() {
   const el = document.getElementById("lives-display");
   if (!difficulty) {
@@ -294,6 +365,95 @@ function updateLevelUI() {
   updateLivesDisplay();
 }
 
+function defaultPolaroidPos(index) {
+  const col = index % 4;
+  const row = Math.floor(index / 4);
+  return {
+    x: 18 + col * 150 + (index % 2) * 12,
+    y: 18 + row * 170 + (col % 2) * 10,
+    rot: -8 + (index % 5) * 4
+  };
+}
+
+function ensurePolaroidPos(id, index) {
+  if (!polaroidPositions[id]) {
+    polaroidPositions[id] = defaultPolaroidPos(index);
+  }
+  return polaroidPositions[id];
+}
+
+function renderTrophyWall() {
+  const board = document.getElementById("trophy-board");
+  const empty = document.getElementById("trophy-empty");
+  if (!board) return;
+
+  board.querySelectorAll(".polaroid").forEach((el) => el.remove());
+
+  const collectedStages = stages.filter((s) => collected.has(s.id));
+  if (empty) empty.classList.toggle("hidden", collectedStages.length > 0);
+
+  collectedStages.forEach((stage, index) => {
+    const pos = ensurePolaroidPos(stage.id, index);
+    const card = document.createElement("div");
+    card.className = "polaroid";
+    card.dataset.id = stage.id;
+    card.style.left = `${pos.x}px`;
+    card.style.top = `${pos.y}px`;
+    card.style.transform = `rotate(${pos.rot}deg)`;
+    card.innerHTML = `
+      <div class="polaroid-photo">${stage.emoji}</div>
+      <div class="polaroid-caption">${stage.title}</div>
+      <div class="polaroid-year">${stage.year}</div>
+    `;
+    board.appendChild(card);
+    enablePolaroidDrag(card);
+  });
+}
+
+function enablePolaroidDrag(card) {
+  const board = document.getElementById("trophy-board");
+
+  const onPointerDown = (event) => {
+    if (event.button !== undefined && event.button !== 0) return;
+    event.preventDefault();
+    const rect = board.getBoundingClientRect();
+    const id = card.dataset.id;
+    const pos = polaroidPositions[id] || { x: 20, y: 20, rot: 0 };
+    dragState = {
+      id,
+      offsetX: event.clientX - rect.left - pos.x,
+      offsetY: event.clientY - rect.top - pos.y
+    };
+    card.classList.add("dragging");
+    card.setPointerCapture?.(event.pointerId);
+  };
+
+  const onPointerMove = (event) => {
+    if (!dragState || dragState.id !== card.dataset.id) return;
+    const rect = board.getBoundingClientRect();
+    const maxX = Math.max(0, board.clientWidth - card.offsetWidth);
+    const maxY = Math.max(0, board.clientHeight - card.offsetHeight);
+    const x = Math.min(maxX, Math.max(0, event.clientX - rect.left - dragState.offsetX));
+    const y = Math.min(maxY, Math.max(0, event.clientY - rect.top - dragState.offsetY));
+    const rot = polaroidPositions[dragState.id]?.rot ?? 0;
+    polaroidPositions[dragState.id] = { x, y, rot };
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+  };
+
+  const onPointerUp = () => {
+    if (!dragState || dragState.id !== card.dataset.id) return;
+    card.classList.remove("dragging");
+    dragState = null;
+    saveState();
+  };
+
+  card.addEventListener("pointerdown", onPointerDown);
+  card.addEventListener("pointermove", onPointerMove);
+  card.addEventListener("pointerup", onPointerUp);
+  card.addEventListener("pointercancel", onPointerUp);
+}
+
 function setDifficulty(level) {
   if (!LEVELS[level]) return;
   difficulty = level;
@@ -302,12 +462,15 @@ function setDifficulty(level) {
   huntStartedAt = null;
   huntFinishedAt = null;
   collected = new Set();
+  polaroidPositions = {};
   stopCardTimer();
   saveState();
   updateLevelUI();
   renderStages();
+  renderTrophyWall();
   closeModal();
   closeBrag();
+  announce(PA_LINES.level(LEVELS[level].label));
 }
 
 function resetProgress() {
@@ -316,12 +479,15 @@ function resetProgress() {
   huntStartedAt = null;
   huntFinishedAt = null;
   lives = maxLives();
+  polaroidPositions = {};
   stopCardTimer();
   saveState();
   updateLevelUI();
   renderStages();
+  renderTrophyWall();
   closeModal();
   closeBrag();
+  announce("Trophy wall cleared. Fresh dash whenever you're ready.");
 }
 
 function updateCardTimerDisplay() {
@@ -396,6 +562,7 @@ function onCardTimeout(stage) {
   cardEndsAt = null;
   nextClueAt = null;
 
+  announce(pick(PA_LINES.timeout));
   const outOfLives = loseLife("timeout");
   if (outOfLives) return;
 
@@ -439,6 +606,26 @@ function bragLine(result) {
   return `The other reindeer got me on ${level} in Rudolph's Toy Rebellion — ${collected.size}/${stages.length} toys in ${time}. Rematch in aisle 12.`;
 }
 
+function trophyCollageHtml() {
+  const collectedStages = stages.filter((s) => collected.has(s.id));
+  if (!collectedStages.length) {
+    return `<p class="trophy-empty">No polaroids earned this run.</p>`;
+  }
+  return `
+    <div class="brag-collage">
+      ${collectedStages
+        .map(
+          (stage, index) => `
+        <div class="polaroid collage-shot" style="transform: rotate(${-6 + (index % 5) * 3}deg)">
+          <div class="polaroid-photo">${stage.emoji}</div>
+          <div class="polaroid-caption">${stage.title}</div>
+        </div>`
+        )
+        .join("")}
+    </div>
+  `;
+}
+
 function showBrag(result, reason) {
   const brag = document.getElementById("brag-modal");
   const body = document.getElementById("brag-body");
@@ -455,6 +642,8 @@ function showBrag(result, reason) {
         ? "Out of lives after a timeout. The mall elves are disappointed."
         : "Out of lives. Rudolph is judging you from the parking lot.";
 
+  announce(result === "win" ? PA_LINES.win : PA_LINES.lose);
+
   body.innerHTML = `
     <h2>${title}</h2>
     <p>${subtitle}</p>
@@ -464,6 +653,8 @@ function showBrag(result, reason) {
       <div><strong>Lives left</strong><span>${lives}</span></div>
       <div><strong>Time</strong><span>${formatDuration(huntElapsedMs())}</span></div>
     </div>
+    <h3 class="collage-title">Your Trophy Collage</h3>
+    ${trophyCollageHtml()}
     <p class="brag-line" id="brag-line">${line}</p>
     <div class="brag-actions">
       <button type="button" class="tacky-btn" id="copy-brag">COPY BRAG</button>
@@ -509,10 +700,31 @@ function init() {
     };
   });
 
+  const paToggle = document.getElementById("pa-toggle");
+  paToggle.onclick = () => {
+    paEnabled = !paEnabled;
+    saveState();
+    updatePaToggle();
+    if (paEnabled) {
+      announce("Mall PA back online. Thank you for shopping Rebellion Mart.");
+    } else {
+      announce("Mall PA muted. Text-only announcements from here.", { speak: false });
+      window.speechSynthesis?.cancel();
+    }
+  };
+
+  updatePaToggle();
   updateLevelUI();
   renderStages();
+  renderTrophyWall();
   setupMusic();
   addFlyingElements();
+  announce(PA_LINES.boot, { speak: false });
+
+  if (window.speechSynthesis) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
 
   if (gameOver) {
     showBrag(collected.size === stages.length ? "win" : "lose");
@@ -584,6 +796,7 @@ function openStage(stage) {
   }
 
   ensureHuntStarted();
+  announce(stage.paOpen || `Now investigating a mystery toy from ${stage.year}.`);
 
   body.innerHTML = `
     <h2>${heading}</h2>
@@ -650,11 +863,17 @@ function checkAnswer(id) {
   );
 
   if (correct) {
+    const already = collected.has(id);
     collected.add(id);
+    if (!already) {
+      ensurePolaroidPos(id, collected.size - 1);
+    }
     stopCardTimer();
     feedback.innerHTML = `<strong class="ok">CORRECT! ${stage.blurb}</strong>`;
+    announce(PA_LINES.correct(stage.title));
     saveState();
     renderStages();
+    renderTrophyWall();
     if (collected.size === stages.length) {
       gameOver = true;
       huntFinishedAt = Date.now();
@@ -667,6 +886,7 @@ function checkAnswer(id) {
       setTimeout(() => openStage(stage), 700);
     }
   } else {
+    announce(pick(PA_LINES.wrong));
     const outOfLives = loseLife("wrong");
     if (outOfLives) return;
     feedback.innerHTML = `<strong class="bad">Nope! Lost 1 life. ${lives} left. Rudolph is judging you.</strong>`;

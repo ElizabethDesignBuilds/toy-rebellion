@@ -78,13 +78,181 @@ body::after {
 }
 
 .marquee-container,
+.pa-banner,
 header,
 #hud,
+.trophy-wall,
 .stages-grid,
 footer,
 .modal {
   position: relative;
   z-index: 1;
+}
+
+.pa-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px auto 0;
+  max-width: 920px;
+  padding: 10px 14px;
+  background: rgba(8, 28, 21, 0.92);
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  color: var(--gold);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.pa-banner.pa-flash {
+  animation: pa-flash 0.55s ease;
+}
+
+@keyframes pa-flash {
+  0% { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.1); }
+  40% { box-shadow: 0 0 0 6px rgba(255, 209, 102, 0.35); }
+  100% { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+}
+
+.pa-label {
+  flex: 0 0 auto;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  padding: 6px 8px;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  background: rgba(155, 29, 32, 0.85);
+  color: var(--snow);
+}
+
+#pa-text {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--sand);
+}
+
+.trophy-wall {
+  max-width: 1100px;
+  margin: 10px auto 28px;
+  padding: 18px;
+  background: rgba(20, 12, 8, 0.72);
+  border: 3px solid var(--gold);
+  border-radius: 22px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.trophy-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.trophy-header h2 {
+  margin: 0 0 6px;
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--gold);
+  font-size: 1.4rem;
+}
+
+.trophy-header p {
+  margin: 0;
+  color: rgba(255, 247, 232, 0.85);
+}
+
+.trophy-board {
+  position: relative;
+  min-height: 280px;
+  border-radius: 16px;
+  border: 2px dashed rgba(255, 209, 102, 0.45);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 209, 102, 0.08), transparent 40%),
+    linear-gradient(180deg, rgba(42, 22, 12, 0.9), rgba(20, 12, 8, 0.95));
+  overflow: hidden;
+  touch-action: none;
+}
+
+.trophy-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: rgba(255, 232, 184, 0.8);
+  font-weight: 700;
+}
+
+.trophy-empty.hidden {
+  display: none;
+}
+
+.polaroid {
+  position: absolute;
+  width: 126px;
+  padding: 10px 10px 14px;
+  background: #fffdf8;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  user-select: none;
+  z-index: 2;
+  color: var(--bark);
+  transition: box-shadow 0.2s ease;
+}
+
+.polaroid.dragging {
+  cursor: grabbing;
+  z-index: 5;
+  box-shadow: 0 18px 28px rgba(0, 0, 0, 0.45);
+}
+
+.polaroid-photo {
+  display: grid;
+  place-items: center;
+  height: 88px;
+  background: linear-gradient(145deg, #ffe8b8, #f4a261 60%, #c2410c);
+  border-radius: 2px;
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+
+.polaroid-caption {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.polaroid-year {
+  margin-top: 2px;
+  font-size: 0.7rem;
+  text-align: center;
+  color: #7c2d12;
+  font-weight: 800;
+}
+
+.collage-title {
+  margin: 8px 0 10px;
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--gold);
+}
+
+.brag-collage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.polaroid.collage-shot {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 110px;
+  cursor: default;
 }
 
 .rise-in {

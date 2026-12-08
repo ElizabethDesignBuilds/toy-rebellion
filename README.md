@@ -8,6 +8,8 @@ Interactive timed scavenger hunt for the MAXX Potential Tack-a-Thon (Reindeer Re
 - Lives: Easy 5, Medium 3, Hard 2 — wrong guesses and timeouts cost a life
 - Clue drip: first clue shows immediately, more unlock every 10 seconds
 - End-screen brag with level, toys, lives left, time, and a copyable boast
+- Mall PA announcer (on-screen + optional browser voice)
+- Draggable polaroid trophy wall that becomes an end-screen collage
 - Progress saved in the browser
 - 90s Christmas toy-store copy with a warm holiday visual theme
 

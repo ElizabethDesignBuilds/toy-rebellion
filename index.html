@@ -13,11 +13,16 @@
     </marquee>
   </div>
 
+  <div id="pa-banner" class="pa-banner" aria-live="polite">
+    <span class="pa-label">MALL PA</span>
+    <p id="pa-text">Attention shoppers… Rudolph's Mad Toy Store Dash is now open.</p>
+  </div>
+
   <header class="rise-in">
     <div class="brand-mark"><span></span> Mad Toy Store Dash <span></span></div>
     <h1>RUDOLPH'S TOY REBELLION</h1>
     <h2>The most unhinged 90s Christmas toy scavenger hunt</h2>
-    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Pick a difficulty, open a card, and beat the clue timer. Clues drip in one at a time — wrong guesses and timeouts cost lives.</p>
+    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Pick a difficulty, open a card, and beat the clue timer. Clues drip in one at a time — wrong guesses and timeouts cost lives. Collect toys onto your polaroid trophy wall.</p>
     <audio id="bg-music" loop>
       <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
@@ -34,6 +39,7 @@
 
     <div class="hunt-controls">
       <button id="reset-hunt" class="tacky-btn secondary">↺ RESET PROGRESS</button>
+      <button id="pa-toggle" class="tacky-btn secondary">📢 PA ON</button>
       <button id="music-toggle" class="tacky-btn">🔊 UNMUTE THE CHAOS</button>
     </div>
   </header>
@@ -45,6 +51,16 @@
     </div>
     <div id="progress">Toys Collected: <span id="count">0</span> / <span id="total">12</span></div>
   </div>
+
+  <section id="trophy-wall" class="trophy-wall" aria-label="Polaroid trophy wall">
+    <div class="trophy-header">
+      <h2>Polaroid Trophy Wall</h2>
+      <p>Drag your collected toys around. Flex the collage at the end.</p>
+    </div>
+    <div id="trophy-board" class="trophy-board">
+      <p id="trophy-empty" class="trophy-empty">No polaroids yet — solve a mystery toy to pin one up.</p>
+    </div>
+  </section>
 
   <div id="stages" class="stages-grid">
     <!-- Stages injected by JS -->

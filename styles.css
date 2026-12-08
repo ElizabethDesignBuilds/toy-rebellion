@@ -137,16 +137,35 @@ h2 {
   margin: 20px auto;
 }
 
+#lives-panel,
 #progress {
   text-align: center;
   background: #ffff00;
   border: 5px dashed #ff0000;
   padding: 12px 18px;
   min-width: 220px;
-  font-size: 1.6rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+#lives-panel {
+  background: #111;
+  color: #ff69b4;
+  border-style: solid;
+  border-color: #ff69b4;
+  font-family: Impact, sans-serif;
+}
+
+#lives-display {
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+#progress {
+  font-size: 1.6rem;
 }
 
 .card-timer-panel {
@@ -184,6 +203,64 @@ h2 {
   font-family: 'Comic Neue', 'Comic Sans MS', cursive;
   font-size: 0.95rem;
   color: #fff;
+}
+
+.clue-drip {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0000ff;
+  min-height: 1.4em;
+}
+
+.brag-content {
+  background: linear-gradient(135deg, #00ffff, #ffff00, #ff69b4);
+  text-align: center;
+}
+
+.brag-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.brag-stats div {
+  background: rgba(255, 255, 255, 0.85);
+  border: 4px solid #000;
+  padding: 10px;
+}
+
+.brag-stats strong {
+  display: block;
+  font-family: Impact, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+.brag-stats span {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.brag-line {
+  background: #111;
+  color: #0f0;
+  border: 4px solid #0f0;
+  padding: 12px;
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  font-size: 1.05rem;
+}
+
+.brag-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.copy-status {
+  min-height: 1.4em;
+  font-weight: 700;
 }
 
 .stages-grid {

@@ -16,7 +16,7 @@
   <header>
     <h1 class="blink">RUDOLPH'S TOY REBELLION</h1>
     <h2>The Most Unhinged 90s Toy Scavenger Hunt</h2>
-    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Pick a difficulty, open a card, and beat the clue timer.</p>
+    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Pick a difficulty, open a card, and beat the clue timer. Clues drip in one at a time — wrong guesses and timeouts cost lives.</p>
     <audio id="bg-music" loop>
       <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
@@ -38,6 +38,10 @@
   </header>
 
   <div id="hud">
+    <div id="lives-panel">
+      <div class="hud-label">LIVES</div>
+      <div id="lives-display">—</div>
+    </div>
     <div id="progress">Toys Collected: <span id="count">0</span> / <span id="total">12</span></div>
   </div>
 
@@ -47,8 +51,15 @@
 
   <div id="modal" class="modal hidden">
     <div class="modal-content">
-      <span class="close">&times;</span>
+      <span class="close" data-close="clue">&times;</span>
       <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="brag-modal" class="modal hidden">
+    <div class="modal-content brag-content">
+      <span class="close" data-close="brag">&times;</span>
+      <div id="brag-body"></div>
     </div>
   </div>
 

@@ -1,7 +1,9 @@
+const CLUE_DRIP_MS = 10000;
+
 const LEVELS = {
-  easy: { label: "Easy", seconds: 60 },
-  medium: { label: "Medium", seconds: 35 },
-  hard: { label: "Hard", seconds: 15 }
+  easy: { label: "Easy", seconds: 60, lives: 5 },
+  medium: { label: "Medium", seconds: 35, lives: 3 },
+  hard: { label: "Hard", seconds: 15, lives: 2 }
 };
 
 const stages = [
@@ -175,14 +177,24 @@ const stages = [
   }
 ];
 
-const STORAGE_KEY = "toy-rebellion-hunt-v2";
+const STORAGE_KEY = "toy-rebellion-hunt-v3";
 
 let collected = new Set();
 let difficulty = null;
+let lives = 0;
+let huntStartedAt = null;
+let huntFinishedAt = null;
+let gameOver = false;
 let activeStageId = null;
 let cardEndsAt = null;
 let cardTimedOut = false;
 let timerId = null;
+let visibleClues = 1;
+let nextClueAt = null;
+
+function maxLives() {
+  return difficulty ? LEVELS[difficulty].lives : 0;
+}
 
 function loadState() {
   try {
@@ -192,7 +204,11 @@ function loadState() {
     collected = new Set(data.collected || []);
     if (data.difficulty && LEVELS[data.difficulty]) {
       difficulty = data.difficulty;
+      lives = typeof data.lives === "number" ? data.lives : LEVELS[difficulty].lives;
     }
+    huntStartedAt = data.huntStartedAt || null;
+    huntFinishedAt = data.huntFinishedAt || null;
+    gameOver = Boolean(data.gameOver);
   } catch {
     // Ignore bad local storage and start fresh.
   }
@@ -203,7 +219,11 @@ function saveState() {
     STORAGE_KEY,
     JSON.stringify({
       collected: [...collected],
-      difficulty
+      difficulty,
+      lives,
+      huntStartedAt,
+      huntFinishedAt,
+      gameOver
     })
   );
 }
@@ -217,6 +237,19 @@ function remainingCardSeconds() {
   return Math.max(0, Math.ceil((cardEndsAt - Date.now()) / 1000));
 }
 
+function formatDuration(ms) {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+  const seconds = String(totalSeconds % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
+
+function huntElapsedMs() {
+  if (!huntStartedAt) return 0;
+  const end = huntFinishedAt || Date.now();
+  return Math.max(0, end - huntStartedAt);
+}
+
 function stopCardTimer() {
   if (timerId) {
     clearInterval(timerId);
@@ -224,6 +257,26 @@ function stopCardTimer() {
   }
   cardEndsAt = null;
   cardTimedOut = false;
+  visibleClues = 1;
+  nextClueAt = null;
+}
+
+function ensureHuntStarted() {
+  if (!huntStartedAt) {
+    huntStartedAt = Date.now();
+    huntFinishedAt = null;
+    saveState();
+  }
+}
+
+function updateLivesDisplay() {
+  const el = document.getElementById("lives-display");
+  if (!difficulty) {
+    el.textContent = "—";
+    return;
+  }
+  const hearts = "❤️".repeat(Math.max(0, lives)) + "🖤".repeat(Math.max(0, maxLives() - lives));
+  el.textContent = hearts || "🖤";
 }
 
 function updateLevelUI() {
@@ -236,28 +289,39 @@ function updateLevelUI() {
     status.textContent = "Pick Easy, Medium, or Hard to begin.";
   } else {
     const level = LEVELS[difficulty];
-    status.textContent = `${level.label} selected — ${level.seconds} seconds per card. Open any mystery toy!`;
+    status.textContent = `${level.label} selected — ${level.lives} lives, clues drip every 10 seconds.`;
   }
+  updateLivesDisplay();
 }
 
 function setDifficulty(level) {
   if (!LEVELS[level]) return;
   difficulty = level;
+  lives = LEVELS[level].lives;
+  gameOver = false;
+  huntStartedAt = null;
+  huntFinishedAt = null;
+  collected = new Set();
   stopCardTimer();
   saveState();
   updateLevelUI();
-  document.getElementById("modal").classList.add("hidden");
-  activeStageId = null;
+  renderStages();
+  closeModal();
+  closeBrag();
 }
 
 function resetProgress() {
   collected = new Set();
+  gameOver = false;
+  huntStartedAt = null;
+  huntFinishedAt = null;
+  lives = maxLives();
   stopCardTimer();
   saveState();
-  renderStages();
-  document.getElementById("modal").classList.add("hidden");
-  activeStageId = null;
   updateLevelUI();
+  renderStages();
+  closeModal();
+  closeBrag();
 }
 
 function updateCardTimerDisplay() {
@@ -268,14 +332,72 @@ function updateCardTimerDisplay() {
   timerEl.classList.toggle("urgent", remaining <= 5 && !cardTimedOut);
 }
 
-function onCardTimeout(stage) {
+function renderClueList(stage) {
+  const list = document.getElementById("clue-list");
+  const drip = document.getElementById("clue-drip");
+  if (!list) return;
+
+  const shown = stage.clues.slice(0, visibleClues);
+  list.innerHTML = shown.map((c) => `<li>${c}</li>`).join("");
+
+  if (drip) {
+    const locked = stage.clues.length - visibleClues;
+    if (locked > 0 && !cardTimedOut) {
+      const secs = nextClueAt
+        ? Math.max(0, Math.ceil((nextClueAt - Date.now()) / 1000))
+        : Math.ceil(CLUE_DRIP_MS / 1000);
+      drip.textContent = `+${locked} more clue${locked === 1 ? "" : "s"} unlock in ${secs}s`;
+    } else if (locked > 0) {
+      drip.textContent = "";
+    } else {
+      drip.textContent = "All clues unlocked!";
+    }
+  }
+}
+
+function maybeUnlockClue(stage) {
   if (cardTimedOut || collected.has(stage.id)) return;
+  if (visibleClues >= stage.clues.length) return;
+  if (!nextClueAt || Date.now() < nextClueAt) {
+    renderClueList(stage);
+    return;
+  }
+  visibleClues += 1;
+  nextClueAt =
+    visibleClues < stage.clues.length ? Date.now() + CLUE_DRIP_MS : null;
+  renderClueList(stage);
+}
+
+function loseLife(reason) {
+  if (gameOver || !difficulty) return false;
+  lives = Math.max(0, lives - 1);
+  saveState();
+  updateLivesDisplay();
+
+  if (lives <= 0) {
+    gameOver = true;
+    huntFinishedAt = Date.now();
+    saveState();
+    stopCardTimer();
+    closeModal();
+    showBrag("lose", reason);
+    return true;
+  }
+  return false;
+}
+
+function onCardTimeout(stage) {
+  if (cardTimedOut || collected.has(stage.id) || gameOver) return;
   cardTimedOut = true;
   if (timerId) {
     clearInterval(timerId);
     timerId = null;
   }
   cardEndsAt = null;
+  nextClueAt = null;
+
+  const outOfLives = loseLife("timeout");
+  if (outOfLives) return;
 
   const body = document.getElementById("modal-body");
   if (!body || activeStageId !== stage.id) return;
@@ -286,7 +408,7 @@ function onCardTimeout(stage) {
       <div class="hud-label">TIME'S UP</div>
       <div id="card-timer">0</div>
     </div>
-    <p><strong>Too slow!</strong> The reindeer snatched this clue away.</p>
+    <p><strong>Too slow!</strong> Lost 1 life. ${lives} left.</p>
     <p>Close this and open the card again for another ${cardSeconds()}-second shot.</p>
   `;
 }
@@ -294,14 +416,81 @@ function onCardTimeout(stage) {
 function startCardTimer(stage) {
   stopCardTimer();
   cardTimedOut = false;
+  visibleClues = 1;
+  nextClueAt = stage.clues.length > 1 ? Date.now() + CLUE_DRIP_MS : null;
   cardEndsAt = Date.now() + cardSeconds() * 1000;
   updateCardTimerDisplay();
+  renderClueList(stage);
   timerId = setInterval(() => {
     updateCardTimerDisplay();
+    maybeUnlockClue(stage);
     if (remainingCardSeconds() <= 0) {
       onCardTimeout(stage);
     }
   }, 200);
+}
+
+function bragLine(result) {
+  const level = LEVELS[difficulty]?.label || "Unknown";
+  const time = formatDuration(huntElapsedMs());
+  if (result === "win") {
+    return `I survived ${level} mode on Rudolph's Toy Rebellion — ${stages.length}/${stages.length} toys in ${time} with ${lives} life${lives === 1 ? "" : "ves"} left!`;
+  }
+  return `The reindeer got me on ${level} in Rudolph's Toy Rebellion — ${collected.size}/${stages.length} toys in ${time}. Rematch incoming.`;
+}
+
+function showBrag(result, reason) {
+  const brag = document.getElementById("brag-modal");
+  const body = document.getElementById("brag-body");
+  const level = LEVELS[difficulty];
+  const line = bragLine(result);
+  const title =
+    result === "win"
+      ? "🎉 REBELLION COMPLETE!"
+      : "💀 GAME OVER";
+  const subtitle =
+    result === "win"
+      ? "You collected every toy before the other reindeer could stop you."
+      : reason === "timeout"
+        ? "Out of lives after a timeout. The mall elves are disappointed."
+        : "Out of lives. Rudolph is judging you from the parking lot.";
+
+  body.innerHTML = `
+    <h2>${title}</h2>
+    <p>${subtitle}</p>
+    <div class="brag-stats">
+      <div><strong>Level</strong><span>${level.label}</span></div>
+      <div><strong>Toys</strong><span>${collected.size} / ${stages.length}</span></div>
+      <div><strong>Lives left</strong><span>${lives}</span></div>
+      <div><strong>Time</strong><span>${formatDuration(huntElapsedMs())}</span></div>
+    </div>
+    <p class="brag-line" id="brag-line">${line}</p>
+    <div class="brag-actions">
+      <button type="button" class="tacky-btn" id="copy-brag">COPY BRAG</button>
+      <button type="button" class="tacky-btn secondary" id="brag-retry">PLAY AGAIN</button>
+    </div>
+    <p id="copy-status" class="copy-status"></p>
+  `;
+
+  document.getElementById("copy-brag").onclick = async () => {
+    const status = document.getElementById("copy-status");
+    try {
+      await navigator.clipboard.writeText(line);
+      status.textContent = "Copied! Paste it anywhere and brag responsibly.";
+    } catch {
+      status.textContent = "Copy failed — select the brag line and copy manually.";
+    }
+  };
+
+  document.getElementById("brag-retry").onclick = () => {
+    resetProgress();
+  };
+
+  brag.classList.remove("hidden");
+}
+
+function closeBrag() {
+  document.getElementById("brag-modal").classList.add("hidden");
 }
 
 function init() {
@@ -313,10 +502,21 @@ function init() {
     btn.onclick = () => setDifficulty(btn.dataset.level);
   });
 
+  document.querySelectorAll(".close").forEach((el) => {
+    el.onclick = () => {
+      if (el.dataset.close === "brag") closeBrag();
+      else closeModal();
+    };
+  });
+
   updateLevelUI();
   renderStages();
   setupMusic();
   addFlyingElements();
+
+  if (gameOver) {
+    showBrag(collected.size === stages.length ? "win" : "lose");
+  }
 }
 
 function renderStages() {
@@ -325,22 +525,23 @@ function renderStages() {
   stages.forEach((stage) => {
     const card = document.createElement("div");
     const solved = collected.has(stage.id);
-    card.className = `stage-card${solved ? " solved" : ""}`;
+    const locked = gameOver && !solved;
+    card.className = `stage-card${solved ? " solved" : ""}${locked ? " locked" : ""}`;
     card.innerHTML = `
       <div class="stage-emoji">${stage.emoji}</div>
       <h3>${solved ? stage.title : "Mystery Toy"}</h3>
       <p>${stage.year}</p>
-      <p>${solved ? "✅ COLLECTED" : "Click to investigate!"}</p>
+      <p>${solved ? "✅ COLLECTED" : locked ? "🔒 LOCKED" : "Click to investigate!"}</p>
     `;
     card.onclick = () => openStage(stage);
     container.appendChild(card);
   });
   document.getElementById("count").textContent = String(collected.size);
   document.getElementById("total").textContent = String(stages.length);
+  updateLivesDisplay();
 }
 
-function openStage(stage, options = {}) {
-  const { resumeTimer = false } = options;
+function openStage(stage) {
   activeStageId = stage.id;
   const modal = document.getElementById("modal");
   const body = document.getElementById("modal-body");
@@ -354,7 +555,18 @@ function openStage(stage, options = {}) {
     body.innerHTML = `
       <h2>${heading}</h2>
       <p><strong>Pick a level first!</strong></p>
-      <p>Choose <strong>Easy</strong> (60s), <strong>Medium</strong> (35s), or <strong>Hard</strong> (15s) on the home screen, then open a card to start its timer.</p>
+      <p>Choose Easy, Medium, or Hard on the home screen, then open a card to start its timer.</p>
+    `;
+    modal.classList.remove("hidden");
+    return;
+  }
+
+  if (gameOver && !isSolved) {
+    stopCardTimer();
+    body.innerHTML = `
+      <h2>${heading}</h2>
+      <p><strong>Hunt's over.</strong> You're out of lives.</p>
+      <p>Hit <strong>RESET PROGRESS</strong> or <strong>PLAY AGAIN</strong> on the brag screen.</p>
     `;
     modal.classList.remove("hidden");
     return;
@@ -371,6 +583,8 @@ function openStage(stage, options = {}) {
     return;
   }
 
+  ensureHuntStarted();
+
   body.innerHTML = `
     <h2>${heading}</h2>
     <div class="card-timer-panel">
@@ -379,7 +593,8 @@ function openStage(stage, options = {}) {
       <div class="timer-hint">seconds left for this clue</div>
     </div>
     <p><strong>Clues:</strong></p>
-    <ul>${stage.clues.map((c) => `<li>${c}</li>`).join("")}</ul>
+    <ul id="clue-list"></ul>
+    <p id="clue-drip" class="clue-drip"></p>
     <p>What was the toy?</p>
     <input type="text" id="guess" placeholder="Type the toy name..." autocomplete="off" />
     <button class="tacky-btn" id="submit-guess">SUBMIT GUESS</button>
@@ -397,12 +612,7 @@ function openStage(stage, options = {}) {
   }
 
   modal.classList.remove("hidden");
-
-  if (!resumeTimer) {
-    startCardTimer(stage);
-  } else {
-    updateCardTimerDisplay();
-  }
+  startCardTimer(stage);
 }
 
 function closeModal() {
@@ -416,7 +626,7 @@ function normalizeGuess(value) {
 }
 
 function checkAnswer(id) {
-  if (!difficulty || cardTimedOut) return;
+  if (!difficulty || cardTimedOut || gameOver) return;
 
   const stage = stages.find((s) => s.id === id);
   const guessEl = document.getElementById("guess");
@@ -429,6 +639,11 @@ function checkAnswer(id) {
   }
 
   const guess = normalizeGuess(guessEl.value);
+  if (!guess) {
+    feedback.innerHTML = '<strong class="bad">Type a guess first!</strong>';
+    return;
+  }
+
   const accepted = [stage.answer, ...stage.altAnswers].map(normalizeGuess);
   const correct = accepted.some(
     (answer) => guess === answer || guess.includes(answer) || answer.includes(guess)
@@ -441,16 +656,20 @@ function checkAnswer(id) {
     saveState();
     renderStages();
     if (collected.size === stages.length) {
+      gameOver = true;
+      huntFinishedAt = Date.now();
+      saveState();
       setTimeout(() => {
-        alert(
-          `🎉 ALL ${stages.length} TOYS COLLECTED on ${LEVELS[difficulty].label}! Rudolph's Rebellion is complete! 🎉`
-        );
-      }, 400);
+        closeModal();
+        showBrag("win");
+      }, 700);
+    } else {
+      setTimeout(() => openStage(stage), 700);
     }
-    setTimeout(() => openStage(stage), 700);
   } else {
-    feedback.innerHTML =
-      '<strong class="bad">Nope! Try again. Rudolph is judging you.</strong>';
+    const outOfLives = loseLife("wrong");
+    if (outOfLives) return;
+    feedback.innerHTML = `<strong class="bad">Nope! Lost 1 life. ${lives} left. Rudolph is judging you.</strong>`;
   }
 }
 
@@ -481,10 +700,9 @@ function addFlyingElements() {
   }
 }
 
-document.querySelector(".close").onclick = closeModal;
-
 window.onclick = (e) => {
   if (e.target.id === "modal") closeModal();
+  if (e.target.id === "brag-modal") closeBrag();
 };
 
 init();

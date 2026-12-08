@@ -57,6 +57,56 @@ h2 {
   font-size: 2rem;
 }
 
+.difficulty-block {
+  margin: 18px auto 8px;
+  max-width: 720px;
+}
+
+.difficulty-label {
+  font-family: Impact, sans-serif;
+  font-size: 1.6rem;
+  margin: 0 0 10px;
+  color: #ff0000;
+  text-shadow: 2px 2px #ffff00;
+}
+
+.difficulty-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.level-btn {
+  background: linear-gradient(180deg, #ffff66, #ff9900);
+  border: 5px solid #000;
+  font-family: Impact, sans-serif;
+  font-size: 1.4rem;
+  line-height: 1.15;
+  padding: 14px 8px;
+  cursor: pointer;
+  color: #000;
+}
+
+.level-btn span {
+  display: block;
+  margin-top: 6px;
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.level-btn.selected {
+  background: linear-gradient(180deg, #66ff66, #00cc66);
+  box-shadow: 0 0 0 4px #ff00ff;
+  transform: scale(1.03);
+}
+
+#level-status {
+  margin: 12px 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
 .hunt-controls {
   display: flex;
   flex-wrap: wrap;
@@ -95,50 +145,53 @@ h2 {
   margin: 20px auto;
 }
 
-#timer-panel,
 #progress {
   text-align: center;
   background: #ffff00;
   border: 5px dashed #ff0000;
   padding: 12px 18px;
   min-width: 220px;
-}
-
-#timer-panel {
-  background: #111;
-  color: #0f0;
-  border-style: solid;
-  border-color: #0f0;
-  font-family: Impact, sans-serif;
-}
-
-.hud-label {
-  font-size: 1rem;
-  letter-spacing: 0.12em;
-}
-
-#timer {
-  font-size: 3rem;
-  line-height: 1;
-  margin: 6px 0;
-}
-
-#timer.urgent {
-  color: #ff3030;
-  animation: blink 0.5s infinite;
-}
-
-#timer-status {
-  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
-  font-size: 1rem;
-  color: #fff;
-}
-
-#progress {
   font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.card-timer-panel {
+  background: #111;
+  color: #0f0;
+  border: 5px solid #0f0;
+  padding: 10px;
+  text-align: center;
+  font-family: Impact, sans-serif;
+  margin: 0 0 14px;
+}
+
+.card-timer-panel.timed-out {
+  border-color: #ff3030;
+  color: #ff3030;
+}
+
+.hud-label {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+}
+
+#card-timer {
+  font-size: 3rem;
+  line-height: 1;
+  margin: 4px 0;
+}
+
+#card-timer.urgent {
+  color: #ff3030;
+  animation: blink 0.5s infinite;
+}
+
+.timer-hint {
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  font-size: 0.95rem;
+  color: #fff;
 }
 
 .stages-grid {
@@ -192,7 +245,9 @@ h2 {
   h1 { font-size: 2.4rem; }
   h2 { font-size: 1.4rem; }
   .tacky-btn { font-size: 1.1rem; padding: 12px 18px; }
-  #timer { font-size: 2.4rem; }
+  .difficulty-controls { grid-template-columns: 1fr; }
+  .level-btn { font-size: 1.25rem; }
+  #card-timer { font-size: 2.4rem; }
 }
 
 .modal {

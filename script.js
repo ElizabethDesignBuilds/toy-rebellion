@@ -1,4 +1,8 @@
-const HUNT_SECONDS = 12 * 60; // 12 minutes for 12 toys
+const LEVELS = {
+  easy: { label: "Easy", seconds: 60 },
+  medium: { label: "Medium", seconds: 35 },
+  hard: { label: "Hard", seconds: 15 }
+};
 
 const stages = [
   {
@@ -171,14 +175,14 @@ const stages = [
   }
 ];
 
-const STORAGE_KEY = "toy-rebellion-hunt-v1";
+const STORAGE_KEY = "toy-rebellion-hunt-v2";
 
 let collected = new Set();
-let huntStarted = false;
-let huntEnded = false;
-let endsAt = null;
-let timerId = null;
+let difficulty = null;
 let activeStageId = null;
+let cardEndsAt = null;
+let cardTimedOut = false;
+let timerId = null;
 
 function loadState() {
   try {
@@ -186,9 +190,9 @@ function loadState() {
     if (!raw) return;
     const data = JSON.parse(raw);
     collected = new Set(data.collected || []);
-    huntStarted = Boolean(data.huntStarted);
-    huntEnded = Boolean(data.huntEnded);
-    endsAt = data.endsAt || null;
+    if (data.difficulty && LEVELS[data.difficulty]) {
+      difficulty = data.difficulty;
+    }
   } catch {
     // Ignore bad local storage and start fresh.
   }
@@ -199,127 +203,117 @@ function saveState() {
     STORAGE_KEY,
     JSON.stringify({
       collected: [...collected],
-      huntStarted,
-      huntEnded,
-      endsAt
+      difficulty
     })
   );
 }
 
-function formatTime(totalSeconds) {
-  const safe = Math.max(0, Math.floor(totalSeconds));
-  const minutes = String(Math.floor(safe / 60)).padStart(2, "0");
-  const seconds = String(safe % 60).padStart(2, "0");
-  return `${minutes}:${seconds}`;
+function cardSeconds() {
+  return difficulty ? LEVELS[difficulty].seconds : 0;
 }
 
-function remainingSeconds() {
-  if (!endsAt) return HUNT_SECONDS;
-  return Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+function remainingCardSeconds() {
+  if (!cardEndsAt) return cardSeconds();
+  return Math.max(0, Math.ceil((cardEndsAt - Date.now()) / 1000));
 }
 
-function updateTimerDisplay() {
-  const timerEl = document.getElementById("timer");
-  const statusEl = document.getElementById("timer-status");
-  const remaining = remainingSeconds();
-  timerEl.textContent = formatTime(remaining);
-  timerEl.classList.toggle("urgent", huntStarted && !huntEnded && remaining <= 60);
+function stopCardTimer() {
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+  cardEndsAt = null;
+  cardTimedOut = false;
+}
 
-  if (!huntStarted) {
-    statusEl.textContent = "Not started — hit START THE HUNT!";
-  } else if (huntEnded && collected.size === stages.length) {
-    statusEl.textContent = "Rebellion complete! Toys secured.";
-  } else if (huntEnded) {
-    statusEl.textContent = "TIME'S UP — the reindeer got away with the rest.";
+function updateLevelUI() {
+  document.querySelectorAll(".level-btn").forEach((btn) => {
+    btn.classList.toggle("selected", btn.dataset.level === difficulty);
+  });
+
+  const status = document.getElementById("level-status");
+  if (!difficulty) {
+    status.textContent = "Pick Easy, Medium, or Hard to begin.";
   } else {
-    statusEl.textContent = `${collected.size} / ${stages.length} toys collected`;
+    const level = LEVELS[difficulty];
+    status.textContent = `${level.label} selected — ${level.seconds} seconds per card. Open any mystery toy!`;
   }
 }
 
-function endHunt(reason) {
-  if (huntEnded) return;
-  huntEnded = true;
-  huntStarted = true;
+function setDifficulty(level) {
+  if (!LEVELS[level]) return;
+  difficulty = level;
+  stopCardTimer();
+  saveState();
+  updateLevelUI();
+  document.getElementById("modal").classList.add("hidden");
+  activeStageId = null;
+}
+
+function resetProgress() {
+  collected = new Set();
+  stopCardTimer();
+  saveState();
+  renderStages();
+  document.getElementById("modal").classList.add("hidden");
+  activeStageId = null;
+  updateLevelUI();
+}
+
+function updateCardTimerDisplay() {
+  const timerEl = document.getElementById("card-timer");
+  if (!timerEl) return;
+  const remaining = remainingCardSeconds();
+  timerEl.textContent = String(remaining);
+  timerEl.classList.toggle("urgent", remaining <= 5 && !cardTimedOut);
+}
+
+function onCardTimeout(stage) {
+  if (cardTimedOut || collected.has(stage.id)) return;
+  cardTimedOut = true;
   if (timerId) {
     clearInterval(timerId);
     timerId = null;
   }
-  saveState();
-  updateTimerDisplay();
-  renderStages();
-  refreshOpenModal();
+  cardEndsAt = null;
 
-  if (reason === "win") {
-    const used = HUNT_SECONDS - remainingSeconds();
-    setTimeout(() => {
-      alert(
-        `🎉 ALL ${stages.length} TOYS COLLECTED in ${formatTime(used)}! Rudolph's Rebellion is complete! 🎉`
-      );
-    }, 400);
-  } else if (reason === "timeout") {
-    setTimeout(() => {
-      alert(
-        `⏰ TIME'S UP! You secured ${collected.size} of ${stages.length} toys. Hit RESET HUNT to try again.`
-      );
-    }, 400);
-  }
+  const body = document.getElementById("modal-body");
+  if (!body || activeStageId !== stage.id) return;
+
+  body.innerHTML = `
+    <h2>${stage.emoji} Mystery Toy (${stage.year})</h2>
+    <div class="card-timer-panel timed-out">
+      <div class="hud-label">TIME'S UP</div>
+      <div id="card-timer">0</div>
+    </div>
+    <p><strong>Too slow!</strong> The reindeer snatched this clue away.</p>
+    <p>Close this and open the card again for another ${cardSeconds()}-second shot.</p>
+  `;
 }
 
-function tickTimer() {
-  if (!huntStarted || huntEnded) return;
-  updateTimerDisplay();
-  if (remainingSeconds() <= 0) {
-    endHunt("timeout");
-  }
-}
-
-function startTimerLoop() {
-  if (timerId) clearInterval(timerId);
-  tickTimer();
-  timerId = setInterval(tickTimer, 250);
-}
-
-function startHunt() {
-  if (huntStarted && !huntEnded) return;
-  collected = new Set();
-  huntStarted = true;
-  huntEnded = false;
-  endsAt = Date.now() + HUNT_SECONDS * 1000;
-  saveState();
-  updateTimerDisplay();
-  renderStages();
-  startTimerLoop();
-  document.getElementById("modal").classList.add("hidden");
-}
-
-function resetHunt() {
-  collected = new Set();
-  huntStarted = false;
-  huntEnded = false;
-  endsAt = null;
-  if (timerId) {
-    clearInterval(timerId);
-    timerId = null;
-  }
-  saveState();
-  updateTimerDisplay();
-  renderStages();
-  document.getElementById("modal").classList.add("hidden");
+function startCardTimer(stage) {
+  stopCardTimer();
+  cardTimedOut = false;
+  cardEndsAt = Date.now() + cardSeconds() * 1000;
+  updateCardTimerDisplay();
+  timerId = setInterval(() => {
+    updateCardTimerDisplay();
+    if (remainingCardSeconds() <= 0) {
+      onCardTimeout(stage);
+    }
+  }, 200);
 }
 
 function init() {
   loadState();
   document.getElementById("total").textContent = String(stages.length);
-  document.getElementById("start-hunt").onclick = startHunt;
-  document.getElementById("reset-hunt").onclick = resetHunt;
+  document.getElementById("reset-hunt").onclick = resetProgress;
 
-  if (huntStarted && !huntEnded && endsAt && remainingSeconds() <= 0) {
-    endHunt("timeout");
-  } else if (huntStarted && !huntEnded) {
-    startTimerLoop();
-  }
+  document.querySelectorAll(".level-btn").forEach((btn) => {
+    btn.onclick = () => setDifficulty(btn.dataset.level);
+  });
 
-  updateTimerDisplay();
+  updateLevelUI();
   renderStages();
   setupMusic();
   addFlyingElements();
@@ -331,22 +325,22 @@ function renderStages() {
   stages.forEach((stage) => {
     const card = document.createElement("div");
     const solved = collected.has(stage.id);
-    card.className = `stage-card${solved ? " solved" : ""}${huntEnded && !solved ? " locked" : ""}`;
+    card.className = `stage-card${solved ? " solved" : ""}`;
     card.innerHTML = `
       <div class="stage-emoji">${stage.emoji}</div>
       <h3>${solved ? stage.title : "Mystery Toy"}</h3>
       <p>${stage.year}</p>
-      <p>${solved ? "✅ COLLECTED" : huntEnded ? "🔒 LOCKED" : "Click to investigate!"}</p>
+      <p>${solved ? "✅ COLLECTED" : "Click to investigate!"}</p>
     `;
     card.onclick = () => openStage(stage);
     container.appendChild(card);
   });
   document.getElementById("count").textContent = String(collected.size);
   document.getElementById("total").textContent = String(stages.length);
-  updateTimerDisplay();
 }
 
-function openStage(stage) {
+function openStage(stage, options = {}) {
+  const { resumeTimer = false } = options;
   activeStageId = stage.id;
   const modal = document.getElementById("modal");
   const body = document.getElementById("modal-body");
@@ -355,21 +349,23 @@ function openStage(stage) {
     ? `${stage.emoji} ${stage.title} (${stage.year})`
     : `${stage.emoji} Mystery Toy (${stage.year})`;
 
-  if (!huntStarted) {
+  if (!difficulty) {
+    stopCardTimer();
     body.innerHTML = `
       <h2>${heading}</h2>
-      <p><strong>The hunt hasn't started yet!</strong></p>
-      <p>Hit <strong>START THE HUNT</strong> to start the ${formatTime(HUNT_SECONDS)} timer, then come back for clues.</p>
+      <p><strong>Pick a level first!</strong></p>
+      <p>Choose <strong>Easy</strong> (60s), <strong>Medium</strong> (35s), or <strong>Hard</strong> (15s) on the home screen, then open a card to start its timer.</p>
     `;
     modal.classList.remove("hidden");
     return;
   }
 
-  if (huntEnded && !isSolved) {
+  if (isSolved) {
+    stopCardTimer();
     body.innerHTML = `
       <h2>${heading}</h2>
-      <p><strong>Too late!</strong> Time expired before this toy was collected.</p>
-      <p>Hit <strong>RESET HUNT</strong> for another shot at the rebellion.</p>
+      <p><strong>ALREADY COLLECTED!</strong></p>
+      <p>${stage.blurb}</p>
     `;
     modal.classList.remove("hidden");
     return;
@@ -377,18 +373,17 @@ function openStage(stage) {
 
   body.innerHTML = `
     <h2>${heading}</h2>
-    ${
-      isSolved
-        ? `<p><strong>ALREADY COLLECTED!</strong></p><p>${stage.blurb}</p>`
-        : `
-      <p><strong>Clues:</strong></p>
-      <ul>${stage.clues.map((c) => `<li>${c}</li>`).join("")}</ul>
-      <p>What was the toy?</p>
-      <input type="text" id="guess" placeholder="Type the toy name..." autocomplete="off" />
-      <button class="tacky-btn" id="submit-guess">SUBMIT GUESS</button>
-      <p id="feedback"></p>
-    `
-    }
+    <div class="card-timer-panel">
+      <div class="hud-label">${LEVELS[difficulty].label.toUpperCase()} TIMER</div>
+      <div id="card-timer">${cardSeconds()}</div>
+      <div class="timer-hint">seconds left for this clue</div>
+    </div>
+    <p><strong>Clues:</strong></p>
+    <ul>${stage.clues.map((c) => `<li>${c}</li>`).join("")}</ul>
+    <p>What was the toy?</p>
+    <input type="text" id="guess" placeholder="Type the toy name..." autocomplete="off" />
+    <button class="tacky-btn" id="submit-guess">SUBMIT GUESS</button>
+    <p id="feedback"></p>
   `;
 
   const submit = document.getElementById("submit-guess");
@@ -402,14 +397,18 @@ function openStage(stage) {
   }
 
   modal.classList.remove("hidden");
+
+  if (!resumeTimer) {
+    startCardTimer(stage);
+  } else {
+    updateCardTimerDisplay();
+  }
 }
 
-function refreshOpenModal() {
-  if (!activeStageId) return;
-  const modal = document.getElementById("modal");
-  if (modal.classList.contains("hidden")) return;
-  const stage = stages.find((s) => s.id === activeStageId);
-  if (stage) openStage(stage);
+function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
+  stopCardTimer();
+  activeStageId = null;
 }
 
 function normalizeGuess(value) {
@@ -417,15 +416,17 @@ function normalizeGuess(value) {
 }
 
 function checkAnswer(id) {
-  if (!huntStarted || huntEnded) {
-    refreshOpenModal();
-    return;
-  }
+  if (!difficulty || cardTimedOut) return;
 
   const stage = stages.find((s) => s.id === id);
   const guessEl = document.getElementById("guess");
   const feedback = document.getElementById("feedback");
   if (!stage || !guessEl || !feedback) return;
+
+  if (remainingCardSeconds() <= 0) {
+    onCardTimeout(stage);
+    return;
+  }
 
   const guess = normalizeGuess(guessEl.value);
   const accepted = [stage.answer, ...stage.altAnswers].map(normalizeGuess);
@@ -435,14 +436,18 @@ function checkAnswer(id) {
 
   if (correct) {
     collected.add(id);
+    stopCardTimer();
     feedback.innerHTML = `<strong class="ok">CORRECT! ${stage.blurb}</strong>`;
     saveState();
     renderStages();
     if (collected.size === stages.length) {
-      endHunt("win");
-    } else {
-      setTimeout(() => openStage(stage), 700);
+      setTimeout(() => {
+        alert(
+          `🎉 ALL ${stages.length} TOYS COLLECTED on ${LEVELS[difficulty].label}! Rudolph's Rebellion is complete! 🎉`
+        );
+      }, 400);
     }
+    setTimeout(() => openStage(stage), 700);
   } else {
     feedback.innerHTML =
       '<strong class="bad">Nope! Try again. Rudolph is judging you.</strong>';
@@ -476,16 +481,10 @@ function addFlyingElements() {
   }
 }
 
-document.querySelector(".close").onclick = () => {
-  document.getElementById("modal").classList.add("hidden");
-  activeStageId = null;
-};
+document.querySelector(".close").onclick = closeModal;
 
 window.onclick = (e) => {
-  if (e.target.id === "modal") {
-    document.getElementById("modal").classList.add("hidden");
-    activeStageId = null;
-  }
+  if (e.target.id === "modal") closeModal();
 };
 
 init();

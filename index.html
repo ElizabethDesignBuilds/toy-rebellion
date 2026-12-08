@@ -16,23 +16,28 @@
   <header>
     <h1 class="blink">RUDOLPH'S TOY REBELLION</h1>
     <h2>The Most Unhinged 90s Toy Scavenger Hunt</h2>
-    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Start the hunt, beat the clock, solve the clues, and collect them all.</p>
+    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Pick a difficulty, open a card, and beat the clue timer.</p>
     <audio id="bg-music" loop>
       <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
+
+    <div class="difficulty-block">
+      <p class="difficulty-label">CHOOSE YOUR LEVEL</p>
+      <div class="difficulty-controls" role="group" aria-label="Difficulty">
+        <button type="button" class="level-btn" data-level="easy">EASY<br><span>60 sec / card</span></button>
+        <button type="button" class="level-btn" data-level="medium">MEDIUM<br><span>35 sec / card</span></button>
+        <button type="button" class="level-btn" data-level="hard">HARD<br><span>15 sec / card</span></button>
+      </div>
+      <p id="level-status">Pick Easy, Medium, or Hard to begin.</p>
+    </div>
+
     <div class="hunt-controls">
-      <button id="start-hunt" class="tacky-btn">🏁 START THE HUNT</button>
-      <button id="reset-hunt" class="tacky-btn secondary">↺ RESET HUNT</button>
+      <button id="reset-hunt" class="tacky-btn secondary">↺ RESET PROGRESS</button>
       <button id="music-toggle" class="tacky-btn">🔊 UNMUTE THE CHAOS</button>
     </div>
   </header>
 
   <div id="hud">
-    <div id="timer-panel">
-      <div class="hud-label">TIME LEFT</div>
-      <div id="timer">12:00</div>
-      <div id="timer-status">Not started — hit START THE HUNT!</div>
-    </div>
     <div id="progress">Toys Collected: <span id="count">0</span> / <span id="total">12</span></div>
   </div>
 

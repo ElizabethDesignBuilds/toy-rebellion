@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rudolph's Toy Rebellion | TACKY Scavenger Hunt</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="marquee-container">
+    <marquee behavior="scroll" direction="left" scrollamount="10">
+      🦌 RUDOLPH'S REBELLION 🦌 TICKLE ME ELMO 🎄 TAMAGOTCHI 🧸 FURBY ⚡ POWER RANGERS 💰 BEANIE BABIES 🎮 POKÉMON 🥏 POGS 🎄 90s TOY CHAOS 🦌
+    </marquee>
+  </div>
+
+  <header>
+    <h1 class="blink">RUDOLPH'S TOY REBELLION</h1>
+    <h2>The Most Unhinged 90s Toy Scavenger Hunt</h2>
+    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Explore freely, solve the clues, and collect them all.</p>
+    <audio id="bg-music" loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle" class="tacky-btn">🔊 UNMUTE THE CHAOS</button>
+  </header>
+
+  <div id="progress">Toys Collected: <span id="count">0</span> / 7</div>
+
+  <div id="stages" class="stages-grid">
+    <!-- Stages injected by JS -->
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="blink">UNDER CONSTRUCTION... JUST LIKE THE 90s INTERNET</p>
+    <p>Built for the 12th Annual Tack-a-Thon: Reindeer Rebellion</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

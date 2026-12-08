@@ -87,14 +87,6 @@ h2 {
   color: #000;
 }
 
-.level-btn span {
-  display: block;
-  margin-top: 6px;
-  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
 .level-btn.selected {
   background: linear-gradient(180deg, #66ff66, #00cc66);
   box-shadow: 0 0 0 4px #ff00ff;

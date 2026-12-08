@@ -22,7 +22,7 @@
     <div class="brand-mark"><span></span> Mad Toy Store Dash <span></span></div>
     <h1>RUDOLPH'S TOY REBELLION</h1>
     <h2>The most unhinged 90s Christmas toy scavenger hunt</h2>
-    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Pick a difficulty, open a card, and beat the clue timer. Clues drip in one at a time — wrong guesses and timeouts cost lives. Collect toys onto your polaroid trophy wall.</p>
+    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Pick a difficulty, clear 11 aisles, then survive the Midnight Madness boss rush in Aisle 12. Clues drip in one at a time — wrong guesses and timeouts cost lives.</p>
     <audio id="bg-music" loop>
       <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
@@ -52,14 +52,12 @@
     <div id="progress">Toys Collected: <span id="count">0</span> / <span id="total">12</span></div>
   </div>
 
-  <section id="trophy-wall" class="trophy-wall" aria-label="Polaroid trophy wall">
-    <div class="trophy-header">
-      <h2>Polaroid Trophy Wall</h2>
-      <p>Drag your collected toys around. Flex the collage at the end.</p>
+  <section id="aisle-map" class="aisle-map" aria-label="Aisle map">
+    <div class="aisle-map-header">
+      <h2>Mall Aisle Map</h2>
+      <p id="aisle-map-status">Clear 11 aisles to unlock Midnight Madness in Aisle 12.</p>
     </div>
-    <div id="trophy-board" class="trophy-board">
-      <p id="trophy-empty" class="trophy-empty">No polaroids yet — solve a mystery toy to pin one up.</p>
-    </div>
+    <div id="aisle-map-track" class="aisle-map-track"></div>
   </section>
 
   <div id="stages" class="stages-grid">

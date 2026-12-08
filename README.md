@@ -9,15 +9,15 @@ Interactive timed scavenger hunt for the MAXX Potential Tack-a-Thon (Reindeer Re
 - Clue drip: first clue shows immediately, more unlock every 10 seconds
 - End-screen brag with level, toys, lives left, time, and a copyable boast
 - Mall PA announcer (on-screen + optional browser voice)
-- Draggable polaroid trophy wall that becomes an end-screen collage
+- Mall aisle map + Midnight Madness boss rush (Aisle 12 unlocks after 11 clears; half timer, double drip)
 - Progress saved in the browser
 - 90s Christmas toy-store copy with a warm holiday visual theme
 
 ## How to play
 1. Pick **Easy**, **Medium**, or **Hard**
-2. Click any mystery toy card — its timer starts and clues drip in
-3. Guess before the card timer hits zero (don't burn all your lives)
-4. Clear all 12 for the victory brag — or copy your defeat line and rematch
+2. Clear the 11 regular aisles — timers start and clues drip in
+3. Unlock **Midnight Madness** in Aisle 12 (half the time, double drip speed)
+4. Survive the boss rush for the victory brag — or copy your defeat line and rematch
 
 ## How to run locally
 Open `index.html` in a browser, or serve the folder with any static file server.

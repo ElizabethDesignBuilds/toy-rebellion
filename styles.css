@@ -81,7 +81,7 @@ body::after {
 .pa-banner,
 header,
 #hud,
-.trophy-wall,
+.aisle-map,
 .stages-grid,
 footer,
 .modal {
@@ -132,7 +132,7 @@ footer,
   color: var(--sand);
 }
 
-.trophy-wall {
+.aisle-map {
   max-width: 1100px;
   margin: 10px auto 28px;
   padding: 18px;
@@ -142,117 +142,121 @@ footer,
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
 }
 
-.trophy-header {
+.aisle-map-header {
   text-align: center;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
-.trophy-header h2 {
+.aisle-map-header h2 {
   margin: 0 0 6px;
   font-family: 'Cinzel Decorative', serif;
   color: var(--gold);
   font-size: 1.4rem;
 }
 
-.trophy-header p {
+.aisle-map-header p {
   margin: 0;
   color: rgba(255, 247, 232, 0.85);
-}
-
-.trophy-board {
-  position: relative;
-  min-height: 280px;
-  border-radius: 16px;
-  border: 2px dashed rgba(255, 209, 102, 0.45);
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255, 209, 102, 0.08), transparent 40%),
-    linear-gradient(180deg, rgba(42, 22, 12, 0.9), rgba(20, 12, 8, 0.95));
-  overflow: hidden;
-  touch-action: none;
-}
-
-.trophy-empty {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  padding: 24px;
-  text-align: center;
-  color: rgba(255, 232, 184, 0.8);
   font-weight: 700;
 }
 
-.trophy-empty.hidden {
-  display: none;
-}
-
-.polaroid {
-  position: absolute;
-  width: 126px;
-  padding: 10px 10px 14px;
-  background: #fffdf8;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 4px;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
-  cursor: grab;
-  user-select: none;
-  z-index: 2;
-  color: var(--bark);
-  transition: box-shadow 0.2s ease;
-}
-
-.polaroid.dragging {
-  cursor: grabbing;
-  z-index: 5;
-  box-shadow: 0 18px 28px rgba(0, 0, 0, 0.45);
-}
-
-.polaroid-photo {
+.aisle-map-track {
   display: grid;
-  place-items: center;
-  height: 88px;
-  background: linear-gradient(145deg, #ffe8b8, #f4a261 60%, #c2410c);
-  border-radius: 2px;
-  font-size: 2.4rem;
-  margin-bottom: 8px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.polaroid-caption {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: 0.72rem;
-  line-height: 1.2;
+.aisle-node {
+  border: 2px solid rgba(255, 209, 102, 0.55);
+  border-radius: 12px;
+  padding: 10px 6px;
   text-align: center;
-}
-
-.polaroid-year {
-  margin-top: 2px;
-  font-size: 0.7rem;
-  text-align: center;
-  color: #7c2d12;
+  background: rgba(42, 22, 12, 0.9);
+  color: var(--sand);
+  font-size: 0.78rem;
   font-weight: 800;
+  line-height: 1.25;
 }
 
-.collage-title {
-  margin: 8px 0 10px;
-  font-family: 'Cinzel Decorative', serif;
+.aisle-node .aisle-emoji {
+  display: block;
+  font-size: 1.35rem;
+  margin-bottom: 4px;
+}
+
+.aisle-node.cleared {
+  background: linear-gradient(180deg, rgba(64, 145, 108, 0.95), rgba(27, 67, 50, 0.95));
+  border-color: var(--leaf);
+  color: var(--snow);
+}
+
+.aisle-node.locked {
+  opacity: 0.55;
+  background: rgba(30, 30, 30, 0.85);
+  border-style: dashed;
+}
+
+.aisle-node.boss {
+  grid-column: span 2;
+  border-color: var(--berry);
+  background: linear-gradient(135deg, rgba(155, 29, 32, 0.95), rgba(124, 45, 18, 0.95));
   color: var(--gold);
+  letter-spacing: 0.03em;
 }
 
-.brag-collage {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 14px;
+.aisle-node.boss.ready {
+  animation: boss-pulse 1.2s ease-in-out infinite;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.35);
 }
 
-.polaroid.collage-shot {
-  position: relative;
-  left: auto;
-  top: auto;
-  width: 110px;
-  cursor: default;
+.aisle-node.boss.cleared {
+  background: linear-gradient(180deg, #ffd166, #f59e0b);
+  color: var(--night);
+  border-color: var(--gold);
+  animation: none;
+}
+
+@keyframes boss-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.stage-card.boss-card {
+  border-color: var(--berry);
+  background: linear-gradient(180deg, #fff7e8, #ffc9c9);
+  box-shadow: 0 12px 28px rgba(155, 29, 32, 0.35);
+}
+
+.stage-card.boss-card.locked {
+  opacity: 0.75;
+}
+
+.boss-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: var(--snow);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.modal-content.boss-modal {
+  border-color: var(--berry);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(230, 57, 70, 0.2), transparent 40%),
+    linear-gradient(165deg, #fff7e8, #ffd166 120%);
+}
+
+@media (max-width: 720px) {
+  .aisle-map-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .aisle-node.boss {
+    grid-column: span 3;
+  }
 }
 
 .rise-in {

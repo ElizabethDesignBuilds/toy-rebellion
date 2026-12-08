@@ -177,6 +177,7 @@ const stages = [
     year: "1998+",
     title: "Tech Deck",
     emoji: "🛹",
+    boss: true,
     clues: [
       "Finger-sized skateboards with real brand logos.",
       "You ollie on a pencil case between classes.",
@@ -185,11 +186,11 @@ const stages = [
     answer: "tech deck",
     altAnswers: ["techdeck", "tech decks", "fingerboard", "finger board"],
     blurb: "Tech Decks brought skate culture to your fingertips. Rudolph still cannot land a kickflip.",
-    paOpen: "Fingerboard demonstration forming near School Supplies."
+    paOpen: "MIDNIGHT MADNESS in Aisle 12 — half the time, double the drip. Fingerboards incoming!"
   }
 ];
 
-const STORAGE_KEY = "toy-rebellion-hunt-v4";
+const STORAGE_KEY = "toy-rebellion-hunt-v5";
 
 const PA_LINES = {
   boot: "Attention shoppers… Rudolph's Mad Toy Store Dash is now open.",
@@ -206,7 +207,8 @@ const PA_LINES = {
   ],
   correct: (title) => `Price check on victory — ${title} is coming with us!`,
   win: "Midnight Madness complete! All toys secured. Please exit through Gift Wrap.",
-  lose: "Store's closing. The other reindeer kept the rest. Rematch tomorrow at open."
+  lose: "Store's closing. The other reindeer kept the rest. Rematch tomorrow at open.",
+  bossUnlock: "Attention shoppers: Aisle 12 is open for Midnight Madness. Half the clock. Double the drip. No refunds."
 };
 
 let collected = new Set();
@@ -222,11 +224,39 @@ let timerId = null;
 let visibleClues = 1;
 let nextClueAt = null;
 let paEnabled = true;
-let polaroidPositions = {};
-let dragState = null;
+let bossUnlockAnnounced = false;
 
 function maxLives() {
   return difficulty ? LEVELS[difficulty].lives : 0;
+}
+
+function regularStages() {
+  return stages.filter((stage) => !stage.boss);
+}
+
+function bossStage() {
+  return stages.find((stage) => stage.boss) || stages[stages.length - 1];
+}
+
+function regularClearedCount() {
+  return regularStages().filter((stage) => collected.has(stage.id)).length;
+}
+
+function isBossUnlocked() {
+  return regularClearedCount() >= regularStages().length;
+}
+
+function isBossStage(stage) {
+  return Boolean(stage?.boss);
+}
+
+function clueDripMsFor(stage) {
+  return isBossStage(stage) ? CLUE_DRIP_MS / 2 : CLUE_DRIP_MS;
+}
+
+function cardSecondsFor(stage) {
+  const base = cardSeconds();
+  return isBossStage(stage) ? Math.max(5, Math.round(base / 2)) : base;
 }
 
 function loadState() {
@@ -242,7 +272,7 @@ function loadState() {
     huntStartedAt = data.huntStartedAt || null;
     huntFinishedAt = data.huntFinishedAt || null;
     gameOver = Boolean(data.gameOver);
-    polaroidPositions = data.polaroidPositions || {};
+    bossUnlockAnnounced = Boolean(data.bossUnlockAnnounced);
     if (typeof data.paEnabled === "boolean") paEnabled = data.paEnabled;
   } catch {
     // Ignore bad local storage and start fresh.
@@ -259,7 +289,7 @@ function saveState() {
       huntStartedAt,
       huntFinishedAt,
       gameOver,
-      polaroidPositions,
+      bossUnlockAnnounced,
       paEnabled
     })
   );
@@ -365,93 +395,50 @@ function updateLevelUI() {
   updateLivesDisplay();
 }
 
-function defaultPolaroidPos(index) {
-  const col = index % 4;
-  const row = Math.floor(index / 4);
-  return {
-    x: 18 + col * 150 + (index % 2) * 12,
-    y: 18 + row * 170 + (col % 2) * 10,
-    rot: -8 + (index % 5) * 4
-  };
+function maybeAnnounceBossUnlock() {
+  if (!isBossUnlocked() || bossUnlockAnnounced || collected.has(bossStage().id)) return;
+  bossUnlockAnnounced = true;
+  saveState();
+  announce(PA_LINES.bossUnlock);
 }
 
-function ensurePolaroidPos(id, index) {
-  if (!polaroidPositions[id]) {
-    polaroidPositions[id] = defaultPolaroidPos(index);
-  }
-  return polaroidPositions[id];
-}
+function renderAisleMap() {
+  const track = document.getElementById("aisle-map-track");
+  const status = document.getElementById("aisle-map-status");
+  if (!track) return;
 
-function renderTrophyWall() {
-  const board = document.getElementById("trophy-board");
-  const empty = document.getElementById("trophy-empty");
-  if (!board) return;
-
-  board.querySelectorAll(".polaroid").forEach((el) => el.remove());
-
-  const collectedStages = stages.filter((s) => collected.has(s.id));
-  if (empty) empty.classList.toggle("hidden", collectedStages.length > 0);
-
-  collectedStages.forEach((stage, index) => {
-    const pos = ensurePolaroidPos(stage.id, index);
-    const card = document.createElement("div");
-    card.className = "polaroid";
-    card.dataset.id = stage.id;
-    card.style.left = `${pos.x}px`;
-    card.style.top = `${pos.y}px`;
-    card.style.transform = `rotate(${pos.rot}deg)`;
-    card.innerHTML = `
-      <div class="polaroid-photo">${stage.emoji}</div>
-      <div class="polaroid-caption">${stage.title}</div>
-      <div class="polaroid-year">${stage.year}</div>
+  track.innerHTML = "";
+  regularStages().forEach((stage, index) => {
+    const node = document.createElement("div");
+    const cleared = collected.has(stage.id);
+    node.className = `aisle-node${cleared ? " cleared" : ""}`;
+    node.innerHTML = `
+      <span class="aisle-emoji">${cleared ? stage.emoji : "🛒"}</span>
+      Aisle ${index + 1}<br>${cleared ? "CLEARED" : "OPEN"}
     `;
-    board.appendChild(card);
-    enablePolaroidDrag(card);
+    track.appendChild(node);
   });
-}
 
-function enablePolaroidDrag(card) {
-  const board = document.getElementById("trophy-board");
+  const boss = bossStage();
+  const unlocked = isBossUnlocked();
+  const bossCleared = collected.has(boss.id);
+  const bossNode = document.createElement("div");
+  bossNode.className = `aisle-node boss${bossCleared ? " cleared" : unlocked ? " ready" : " locked"}`;
+  bossNode.innerHTML = `
+    <span class="aisle-emoji">${bossCleared ? boss.emoji : unlocked ? "⚡" : "🔒"}</span>
+    Aisle 12<br>${bossCleared ? "MADNESS BEATEN" : unlocked ? "MIDNIGHT MADNESS" : "LOCKED"}
+  `;
+  track.appendChild(bossNode);
 
-  const onPointerDown = (event) => {
-    if (event.button !== undefined && event.button !== 0) return;
-    event.preventDefault();
-    const rect = board.getBoundingClientRect();
-    const id = card.dataset.id;
-    const pos = polaroidPositions[id] || { x: 20, y: 20, rot: 0 };
-    dragState = {
-      id,
-      offsetX: event.clientX - rect.left - pos.x,
-      offsetY: event.clientY - rect.top - pos.y
-    };
-    card.classList.add("dragging");
-    card.setPointerCapture?.(event.pointerId);
-  };
-
-  const onPointerMove = (event) => {
-    if (!dragState || dragState.id !== card.dataset.id) return;
-    const rect = board.getBoundingClientRect();
-    const maxX = Math.max(0, board.clientWidth - card.offsetWidth);
-    const maxY = Math.max(0, board.clientHeight - card.offsetHeight);
-    const x = Math.min(maxX, Math.max(0, event.clientX - rect.left - dragState.offsetX));
-    const y = Math.min(maxY, Math.max(0, event.clientY - rect.top - dragState.offsetY));
-    const rot = polaroidPositions[dragState.id]?.rot ?? 0;
-    polaroidPositions[dragState.id] = { x, y, rot };
-    card.style.left = `${x}px`;
-    card.style.top = `${y}px`;
-  };
-
-  const onPointerUp = () => {
-    if (!dragState || dragState.id !== card.dataset.id) return;
-    card.classList.remove("dragging");
-    dragState = null;
-    saveState();
-  };
-
-  card.addEventListener("pointerdown", onPointerDown);
-  card.addEventListener("pointermove", onPointerMove);
-  card.addEventListener("pointerup", onPointerUp);
-  card.addEventListener("pointercancel", onPointerUp);
+  if (status) {
+    if (bossCleared) {
+      status.textContent = "Aisle 12 cleared. Midnight Madness conquered.";
+    } else if (unlocked) {
+      status.textContent = "Aisle 12 unlocked — Midnight Madness is live (half timer, double drip).";
+    } else {
+      status.textContent = `Clear ${regularStages().length - regularClearedCount()} more aisle${regularStages().length - regularClearedCount() === 1 ? "" : "s"} to unlock Midnight Madness.`;
+    }
+  }
 }
 
 function setDifficulty(level) {
@@ -462,12 +449,12 @@ function setDifficulty(level) {
   huntStartedAt = null;
   huntFinishedAt = null;
   collected = new Set();
-  polaroidPositions = {};
+  bossUnlockAnnounced = false;
   stopCardTimer();
   saveState();
   updateLevelUI();
   renderStages();
-  renderTrophyWall();
+  renderAisleMap();
   closeModal();
   closeBrag();
   announce(PA_LINES.level(LEVELS[level].label));
@@ -479,15 +466,15 @@ function resetProgress() {
   huntStartedAt = null;
   huntFinishedAt = null;
   lives = maxLives();
-  polaroidPositions = {};
+  bossUnlockAnnounced = false;
   stopCardTimer();
   saveState();
   updateLevelUI();
   renderStages();
-  renderTrophyWall();
+  renderAisleMap();
   closeModal();
   closeBrag();
-  announce("Trophy wall cleared. Fresh dash whenever you're ready.");
+  announce("Cart emptied. Fresh Mad Toy Store Dash whenever you're ready.");
 }
 
 function updateCardTimerDisplay() {
@@ -512,7 +499,9 @@ function renderClueList(stage) {
       const secs = nextClueAt
         ? Math.max(0, Math.ceil((nextClueAt - Date.now()) / 1000))
         : Math.ceil(CLUE_DRIP_MS / 1000);
-      drip.textContent = `+${locked} more clue${locked === 1 ? "" : "s"} unlock in ${secs}s`;
+      const dripMs = clueDripMsFor(stage);
+      drip.textContent = `+${locked} more clue${locked === 1 ? "" : "s"} unlock in ${secs}s${isBossStage(stage) ? " (double speed)" : ""}`;
+      drip.dataset.dripMs = String(dripMs);
     } else if (locked > 0) {
       drip.textContent = "";
     } else {
@@ -530,7 +519,7 @@ function maybeUnlockClue(stage) {
   }
   visibleClues += 1;
   nextClueAt =
-    visibleClues < stage.clues.length ? Date.now() + CLUE_DRIP_MS : null;
+    visibleClues < stage.clues.length ? Date.now() + clueDripMsFor(stage) : null;
   renderClueList(stage);
 }
 
@@ -576,7 +565,7 @@ function onCardTimeout(stage) {
       <div id="card-timer">0</div>
     </div>
     <p><strong>Too slow!</strong> Lost 1 life. ${lives} left.</p>
-    <p>Close this and open the card again for another ${cardSeconds()}-second shot.</p>
+    <p>Close this and open the card again for another ${cardSecondsFor(stage)}-second shot.</p>
   `;
 }
 
@@ -584,8 +573,9 @@ function startCardTimer(stage) {
   stopCardTimer();
   cardTimedOut = false;
   visibleClues = 1;
-  nextClueAt = stage.clues.length > 1 ? Date.now() + CLUE_DRIP_MS : null;
-  cardEndsAt = Date.now() + cardSeconds() * 1000;
+  const dripMs = clueDripMsFor(stage);
+  nextClueAt = stage.clues.length > 1 ? Date.now() + dripMs : null;
+  cardEndsAt = Date.now() + cardSecondsFor(stage) * 1000;
   updateCardTimerDisplay();
   renderClueList(stage);
   timerId = setInterval(() => {
@@ -606,26 +596,6 @@ function bragLine(result) {
   return `The other reindeer got me on ${level} in Rudolph's Toy Rebellion — ${collected.size}/${stages.length} toys in ${time}. Rematch in aisle 12.`;
 }
 
-function trophyCollageHtml() {
-  const collectedStages = stages.filter((s) => collected.has(s.id));
-  if (!collectedStages.length) {
-    return `<p class="trophy-empty">No polaroids earned this run.</p>`;
-  }
-  return `
-    <div class="brag-collage">
-      ${collectedStages
-        .map(
-          (stage, index) => `
-        <div class="polaroid collage-shot" style="transform: rotate(${-6 + (index % 5) * 3}deg)">
-          <div class="polaroid-photo">${stage.emoji}</div>
-          <div class="polaroid-caption">${stage.title}</div>
-        </div>`
-        )
-        .join("")}
-    </div>
-  `;
-}
-
 function showBrag(result, reason) {
   const brag = document.getElementById("brag-modal");
   const body = document.getElementById("brag-body");
@@ -637,7 +607,7 @@ function showBrag(result, reason) {
       : "💀 GAME OVER";
   const subtitle =
     result === "win"
-      ? "You collected every toy before the other reindeer could stop you."
+      ? "You cleared every aisle and survived Midnight Madness."
       : reason === "timeout"
         ? "Out of lives after a timeout. The mall elves are disappointed."
         : "Out of lives. Rudolph is judging you from the parking lot.";
@@ -653,8 +623,6 @@ function showBrag(result, reason) {
       <div><strong>Lives left</strong><span>${lives}</span></div>
       <div><strong>Time</strong><span>${formatDuration(huntElapsedMs())}</span></div>
     </div>
-    <h3 class="collage-title">Your Trophy Collage</h3>
-    ${trophyCollageHtml()}
     <p class="brag-line" id="brag-line">${line}</p>
     <div class="brag-actions">
       <button type="button" class="tacky-btn" id="copy-brag">COPY BRAG</button>
@@ -716,7 +684,7 @@ function init() {
   updatePaToggle();
   updateLevelUI();
   renderStages();
-  renderTrophyWall();
+  renderAisleMap();
   setupMusic();
   addFlyingElements();
   announce(PA_LINES.boot, { speak: false });
@@ -737,13 +705,29 @@ function renderStages() {
   stages.forEach((stage) => {
     const card = document.createElement("div");
     const solved = collected.has(stage.id);
-    const locked = gameOver && !solved;
-    card.className = `stage-card${solved ? " solved" : ""}${locked ? " locked" : ""}`;
+    const bossLocked = isBossStage(stage) && !isBossUnlocked() && !solved;
+    const locked = (gameOver && !solved) || bossLocked;
+    card.className = `stage-card${solved ? " solved" : ""}${locked ? " locked" : ""}${isBossStage(stage) ? " boss-card" : ""}`;
+    const title = solved
+      ? stage.title
+      : isBossStage(stage)
+        ? "Midnight Madness"
+        : "Mystery Toy";
+    const status = solved
+      ? "✅ COLLECTED"
+      : bossLocked
+        ? "🔒 CLEAR 11 AISLES FIRST"
+        : locked
+          ? "🔒 LOCKED"
+          : isBossStage(stage)
+            ? "⚡ BOSS RUSH — CLICK TO START"
+            : "Click to investigate!";
     card.innerHTML = `
-      <div class="stage-emoji">${stage.emoji}</div>
-      <h3>${solved ? stage.title : "Mystery Toy"}</h3>
+      ${isBossStage(stage) ? '<div class="boss-badge">AISLE 12 BOSS</div>' : ""}
+      <div class="stage-emoji">${solved || !isBossStage(stage) ? stage.emoji : "⚡"}</div>
+      <h3>${title}</h3>
       <p>${stage.year}</p>
-      <p>${solved ? "✅ COLLECTED" : locked ? "🔒 LOCKED" : "Click to investigate!"}</p>
+      <p>${status}</p>
     `;
     card.onclick = () => openStage(stage);
     container.appendChild(card);
@@ -751,6 +735,7 @@ function renderStages() {
   document.getElementById("count").textContent = String(collected.size);
   document.getElementById("total").textContent = String(stages.length);
   updateLivesDisplay();
+  renderAisleMap();
 }
 
 function openStage(stage) {
@@ -784,6 +769,18 @@ function openStage(stage) {
     return;
   }
 
+  if (isBossStage(stage) && !isBossUnlocked() && !isSolved) {
+    stopCardTimer();
+    body.innerHTML = `
+      <h2>⚡ Midnight Madness (Aisle 12)</h2>
+      <p><strong>Still locked.</strong></p>
+      <p>Clear all 11 regular aisles first. Then Aisle 12 opens with half the timer and double-speed clue drip.</p>
+      <p>Progress: ${regularClearedCount()} / ${regularStages().length}</p>
+    `;
+    modal.classList.remove("hidden");
+    return;
+  }
+
   if (isSolved) {
     stopCardTimer();
     body.innerHTML = `
@@ -798,12 +795,17 @@ function openStage(stage) {
   ensureHuntStarted();
   announce(stage.paOpen || `Now investigating a mystery toy from ${stage.year}.`);
 
+  const seconds = cardSecondsFor(stage);
+  const boss = isBossStage(stage);
+  document.querySelector("#modal .modal-content")?.classList.toggle("boss-modal", boss);
+
   body.innerHTML = `
-    <h2>${heading}</h2>
+    <h2>${boss ? `⚡ Midnight Madness (${stage.year})` : heading}</h2>
+    ${boss ? `<p class="boss-badge">HALF TIMER · DOUBLE DRIP</p>` : ""}
     <div class="card-timer-panel">
-      <div class="hud-label">${LEVELS[difficulty].label.toUpperCase()} TIMER</div>
-      <div id="card-timer">${cardSeconds()}</div>
-      <div class="timer-hint">seconds left for this clue</div>
+      <div class="hud-label">${LEVELS[difficulty].label.toUpperCase()} ${boss ? "BOSS " : ""}TIMER</div>
+      <div id="card-timer">${seconds}</div>
+      <div class="timer-hint">${boss ? "Midnight Madness — seconds left" : "seconds left for this clue"}</div>
     </div>
     <p><strong>Clues:</strong></p>
     <ul id="clue-list"></ul>
@@ -830,6 +832,7 @@ function openStage(stage) {
 
 function closeModal() {
   document.getElementById("modal").classList.add("hidden");
+  document.querySelector("#modal .modal-content")?.classList.remove("boss-modal");
   stopCardTimer();
   activeStageId = null;
 }
@@ -863,17 +866,13 @@ function checkAnswer(id) {
   );
 
   if (correct) {
-    const already = collected.has(id);
     collected.add(id);
-    if (!already) {
-      ensurePolaroidPos(id, collected.size - 1);
-    }
     stopCardTimer();
     feedback.innerHTML = `<strong class="ok">CORRECT! ${stage.blurb}</strong>`;
     announce(PA_LINES.correct(stage.title));
     saveState();
     renderStages();
-    renderTrophyWall();
+    maybeAnnounceBossUnlock();
     if (collected.size === stages.length) {
       gameOver = true;
       huntFinishedAt = Date.now();

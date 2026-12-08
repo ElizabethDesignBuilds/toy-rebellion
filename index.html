@@ -16,14 +16,25 @@
   <header>
     <h1 class="blink">RUDOLPH'S TOY REBELLION</h1>
     <h2>The Most Unhinged 90s Toy Scavenger Hunt</h2>
-    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Explore freely, solve the clues, and collect them all.</p>
+    <p class="intro">Help Rudolph track down the fanatical "Toy of the Year" that the other reindeer have been hoarding! Start the hunt, beat the clock, solve the clues, and collect them all.</p>
     <audio id="bg-music" loop>
       <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
-    <button id="music-toggle" class="tacky-btn">🔊 UNMUTE THE CHAOS</button>
+    <div class="hunt-controls">
+      <button id="start-hunt" class="tacky-btn">🏁 START THE HUNT</button>
+      <button id="reset-hunt" class="tacky-btn secondary">↺ RESET HUNT</button>
+      <button id="music-toggle" class="tacky-btn">🔊 UNMUTE THE CHAOS</button>
+    </div>
   </header>
 
-  <div id="progress">Toys Collected: <span id="count">0</span> / 7</div>
+  <div id="hud">
+    <div id="timer-panel">
+      <div class="hud-label">TIME LEFT</div>
+      <div id="timer">12:00</div>
+      <div id="timer-status">Not started — hit START THE HUNT!</div>
+    </div>
+    <div id="progress">Toys Collected: <span id="count">0</span> / <span id="total">12</span></div>
+  </div>
 
   <div id="stages" class="stages-grid">
     <!-- Stages injected by JS -->

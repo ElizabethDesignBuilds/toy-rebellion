@@ -236,11 +236,100 @@ footer {
   letter-spacing: 0.08em;
 }
 
+.boss-badge.layaway-badge {
+  background: var(--antler);
+  color: var(--gold);
+}
+
+.aisle-node.layaway {
+  background: linear-gradient(180deg, #ffe8b8, #d4a373);
+  color: var(--bark);
+  border-color: var(--antler);
+}
+
+.stage-card.layaway-card {
+  border-color: var(--antler);
+  background: linear-gradient(180deg, #fff7e8, #e6ccb2);
+  box-shadow: 0 12px 28px rgba(111, 69, 24, 0.3);
+}
+
 .modal-content.boss-modal {
   border-color: var(--berry);
   background:
     radial-gradient(circle at 50% 0%, rgba(230, 57, 70, 0.2), transparent 40%),
     linear-gradient(165deg, #fff7e8, #ffd166 120%);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.layaway-note {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--antler);
+}
+
+.glitch-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(8, 28, 21, 0.88) 0 2px,
+      rgba(20, 12, 8, 0.78) 2px 4px
+    );
+  color: var(--gold);
+  border-radius: 18px;
+  animation: glitch-flicker 0.35s steps(2) infinite;
+}
+
+.glitch-overlay p {
+  margin: 0;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+}
+
+.glitch-overlay .glitch-sub {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--sand);
+  max-width: 280px;
+}
+
+#clue-list li.glitched {
+  font-family: monospace;
+  letter-spacing: 0.08em;
+  color: var(--crimson);
+  filter: blur(0.4px);
+  animation: static-wiggle 0.2s linear infinite;
+}
+
+@keyframes glitch-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.92; }
+}
+
+@keyframes static-wiggle {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-1px); }
+  75% { transform: translateX(1px); }
+  100% { transform: translateX(0); }
 }
 
 @media (max-width: 720px) {
@@ -675,6 +764,11 @@ body.modal-open {
   max-height: min(88dvh, 88vh);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+#modal-body {
+  position: relative;
+  min-height: 120px;
 }
 
 .modal-content h2 {

@@ -1,4 +1,5 @@
 const CLUE_DRIP_MS = 10000;
+const GLITCH_CHANCE = 0.38;
 
 const LEVELS = {
   easy: { label: "Easy", seconds: 60, lives: 5 },
@@ -12,11 +13,23 @@ const stages = [
     year: "1996",
     title: "Tickle Me Elmo",
     emoji: "😂",
-    clues: [
-      "This red furry monster made parents fight in stores.",
-      "It laughs when you tickle it and says 'That tickles!'",
-      "The must-have toy that caused riots at Christmas 1996."
-    ],
+    clues: {
+      easy: [
+        "This red furry monster made parents fight in stores.",
+        "It laughs when you tickle it and says 'That tickles!'",
+        "The must-have toy that caused riots at Christmas 1996."
+      ],
+      medium: [
+        "A red laugh machine that caused store stampedes.",
+        "One poke and the whole living room cracks up.",
+        "Christmas 1996's most fought-over shelf item."
+      ],
+      hard: [
+        "Red. Ticklish. Pure parental chaos.",
+        "The giggle that emptied toy aisles.",
+        "Holiday riot fuel, mid-90s edition."
+      ]
+    },
     answer: "tickle me elmo",
     altAnswers: ["elmo", "tickle elmo"],
     blurb: "Tickle Me Elmo was THE toy of 1996. People waited in lines for hours and fights broke out in stores. Rudolph is still traumatized by the laughter.",
@@ -27,11 +40,23 @@ const stages = [
     year: "1997",
     title: "Tamagotchi",
     emoji: "🥚",
-    clues: [
-      "A digital pet you keep in your pocket.",
-      "You have to feed it, clean it, and not let it die.",
-      "Kids everywhere were obsessed with not killing their egg-shaped friend."
-    ],
+    clues: {
+      easy: [
+        "A digital pet you keep in your pocket.",
+        "You have to feed it, clean it, and not let it die.",
+        "Kids everywhere were obsessed with not killing their egg-shaped friend."
+      ],
+      medium: [
+        "A beeping pocket roommate that needs constant care.",
+        "Neglect it and you're starting over from an egg.",
+        "Classroom distraction shaped like breakfast."
+      ],
+      hard: [
+        "Keychain lifeform. High maintenance.",
+        "Feed / clean / panic loop.",
+        "1997's tiniest guilt trip."
+      ]
+    },
     answer: "tamagotchi",
     altAnswers: ["tamagotchi", "digital pet"],
     blurb: "Tamagotchis took over in 1997. If you neglected yours, it died and you had to start over. Peak 90s responsibility training.",
@@ -42,11 +67,23 @@ const stages = [
     year: "1998",
     title: "Furby",
     emoji: "🦉",
-    clues: [
-      "It talks in its own language and learns English.",
-      "Owl-like creature that talks back and sometimes gets creepy.",
-      "The talking toy that parents banned from bedrooms at night."
-    ],
+    clues: {
+      easy: [
+        "It talks in its own language and learns English.",
+        "Owl-like creature that talks back and sometimes gets creepy.",
+        "The talking toy that parents banned from bedrooms at night."
+      ],
+      medium: [
+        "Starts in gibberish, ends knowing too much.",
+        "Fuzzy chatterbox with big ears and bigger vibes.",
+        "Banned from nightstands for whispering after lights out."
+      ],
+      hard: [
+        "Furbish first. English later. Nightmares optional.",
+        "The shelf spy that learned your words.",
+        "1998's cutest surveillance device."
+      ]
+    },
     answer: "furby",
     altAnswers: ["furbies"],
     blurb: "Furbies were the 1998 sensation. They talked, learned words, and freaked people out when they started speaking English. Rudolph suspects they're still plotting.",
@@ -57,11 +94,23 @@ const stages = [
     year: "1993",
     title: "Power Rangers",
     emoji: "⚡",
-    clues: [
-      "Teenagers with attitude who morph into colorful heroes.",
-      "Mighty Morphin' and fighting putty patrols.",
-      "The show that made every kid want a morpher and zord."
-    ],
+    clues: {
+      easy: [
+        "Teenagers with attitude who morph into colorful heroes.",
+        "Mighty Morphin' and fighting putty patrols.",
+        "The show that made every kid want a morpher and zord."
+      ],
+      medium: [
+        "Color-coded teens who shout before they fight.",
+        "Putty patrols, giant robots, after-school destiny.",
+        "Every kid wanted the belt click."
+      ],
+      hard: [
+        "Attitude first. Armor second.",
+        "Five colors. One megazord dream.",
+        "Recess politics, early 90s."
+      ]
+    },
     answer: "power rangers",
     altAnswers: ["mighty morphin power rangers", "power ranger"],
     blurb: "Mighty Morphin Power Rangers exploded in the early 90s. Every kid wanted to be the Red Ranger. The other reindeer still have the action figures hidden.",
@@ -72,11 +121,23 @@ const stages = [
     year: "1996-99",
     title: "Beanie Babies",
     emoji: "🧸",
-    clues: [
-      "Small stuffed animals with heart-shaped tags.",
-      "People collected them like crazy and treated them as investments.",
-      "Ty Warner's empire that made adults act like kids (or worse)."
-    ],
+    clues: {
+      easy: [
+        "Small stuffed animals with heart-shaped tags.",
+        "People collected them like crazy and treated them as investments.",
+        "Ty Warner's empire that made adults act like kids (or worse)."
+      ],
+      medium: [
+        "Beanbag critters with hang-tag fever.",
+        "Adults flipped them like stocks.",
+        "Retirement plan: plush edition."
+      ],
+      hard: [
+        "Heart tags. Bean guts. Market mania.",
+        "The soft 'investment' that flopped.",
+        "Ty's tiny empire."
+      ]
+    },
     answer: "beanie babies",
     altAnswers: ["beanie baby", "ty beanie babies"],
     blurb: "Beanie Babies were a late-90s phenomenon. People thought they'd retire and become valuable. Most are worth almost nothing now. Rudolph is still salty about the Princess bear.",
@@ -87,11 +148,23 @@ const stages = [
     year: "1999",
     title: "Pokémon",
     emoji: "🎮",
-    clues: [
-      "Gotta catch 'em all!",
-      "Pocket monsters, trading cards, and a yellow mouse that shocked the world.",
-      "The franchise that took over playgrounds and lunch tables."
-    ],
+    clues: {
+      easy: [
+        "Gotta catch 'em all!",
+        "Pocket monsters, trading cards, and a yellow mouse that shocked the world.",
+        "The franchise that took over playgrounds and lunch tables."
+      ],
+      medium: [
+        "Catch them, trade them, duel at lunch.",
+        "Cards, Game Boy adventures, electric rodent energy.",
+        "Playground economy, late 90s."
+      ],
+      hard: [
+        "Pocket monsters. Playground wars.",
+        "Holo chase forever.",
+        "Yellow lightning rodent era."
+      ]
+    },
     answer: "pokemon",
     altAnswers: ["pokémon", "pokemons", "pokemon cards"],
     blurb: "Pokémon arrived in the West big-time in 1999. Cards, games, the anime — it was everywhere. Rudolph is still looking for his holographic Charizard.",
@@ -102,11 +175,23 @@ const stages = [
     year: "1994-95",
     title: "Pogs",
     emoji: "🥏",
-    clues: [
-      "Milk caps that kids slammed with a slammer.",
-      "You stack them and try to flip them over.",
-      "The playground craze that teachers banned from schools."
-    ],
+    clues: {
+      easy: [
+        "Milk caps that kids slammed with a slammer.",
+        "You stack them and try to flip them over.",
+        "The playground craze that teachers banned from schools."
+      ],
+      medium: [
+        "Stack, slam, flip for keeps.",
+        "Milk-cap gambling with better branding.",
+        "Confiscated from every cubby."
+      ],
+      hard: [
+        "Caps. Slammer. Chaos.",
+        "Flip economy.",
+        "Recess banned this hard."
+      ]
+    },
     answer: "pogs",
     altAnswers: ["pog", "milk caps"],
     blurb: "Pogs (and slammers) were the mid-90s playground obsession. Kids traded them, played for keeps, and got them confiscated constantly. Classic.",
@@ -117,11 +202,23 @@ const stages = [
     year: "1996",
     title: "Bop It",
     emoji: "🔊",
-    clues: [
-      "It shouts commands and you better obey fast.",
-      "Twist it, pull it, and — of course — bop it.",
-      "The electronic party game that yelled at you until you failed."
-    ],
+    clues: {
+      easy: [
+        "It shouts commands and you better obey fast.",
+        "Twist it, pull it, and — of course — bop it.",
+        "The electronic party game that yelled at you until you failed."
+      ],
+      medium: [
+        "A plastic drill sergeant for your hands.",
+        "Obey the verbs or you're out.",
+        "Party foul in three commands or less."
+      ],
+      hard: [
+        "Verb toy. No mercy.",
+        "Twist / pull / fail.",
+        "It yelled. You obeyed."
+      ]
+    },
     answer: "bop it",
     altAnswers: ["bopit", "bop-it"],
     blurb: "Bop It arrived in 1996 and never shut up. One wrong move and Rudolph's ears are still ringing.",
@@ -132,11 +229,23 @@ const stages = [
     year: "1990s",
     title: "Skip-It",
     emoji: "🟣",
-    clues: [
-      "A plastic ring around your ankle and a counter on a swinging ball.",
-      "You hop in circles until your neighbors complain.",
-      "The exercise toy that left a bruise on every 90s shin."
-    ],
+    clues: {
+      easy: [
+        "A plastic ring around your ankle and a counter on a swinging ball.",
+        "You hop in circles until your neighbors complain.",
+        "The exercise toy that left a bruise on every 90s shin."
+      ],
+      medium: [
+        "Ankle orbit machine with a clicky counter.",
+        "Hop circles until the driveway files a complaint.",
+        "Shin bruise factory."
+      ],
+      hard: [
+        "Orbit ankle. Count clicks.",
+        "Driveway centrifuge.",
+        "Purple arc of regret."
+      ]
+    },
     answer: "skip-it",
     altAnswers: ["skip it", "skipit"],
     blurb: "Skip-It turned driveways into orbit paths. The other reindeer used it as training for Christmas Eve.",
@@ -147,11 +256,23 @@ const stages = [
     year: "1990s",
     title: "Polly Pocket",
     emoji: "💅",
-    clues: [
-      "Tiny dolls that lived inside a compact you could snap shut.",
-      "Whole worlds smaller than a cookie.",
-      "The pocket-sized playset that vanished into couch cushions forever."
-    ],
+    clues: {
+      easy: [
+        "Tiny dolls that lived inside a compact you could snap shut.",
+        "Whole worlds smaller than a cookie.",
+        "The pocket-sized playset that vanished into couch cushions forever."
+      ],
+      medium: [
+        "A clam-shell universe for microscopic drama.",
+        "Snap shut. Lose forever in the sofa.",
+        "Fashion district, thumbnail scale."
+      ],
+      hard: [
+        "Compact cosmos.",
+        "Tiny shoes. Big losses.",
+        "Sofa Bermuda Triangle."
+      ]
+    },
     answer: "polly pocket",
     altAnswers: ["polly pockets", "pollypocket"],
     blurb: "Polly Pocket proved bigger was not better. Rudolph still finds tiny shoes in the sleigh.",
@@ -162,11 +283,23 @@ const stages = [
     year: "1990s",
     title: "Super Soaker",
     emoji: "💧",
-    clues: [
-      "A water blaster that turned summer into a turf war.",
-      "Pump it up, then soak everyone in range.",
-      "The backyard weapon that made garden hoses obsolete."
-    ],
+    clues: {
+      easy: [
+        "A water blaster that turned summer into a turf war.",
+        "Pump it up, then soak everyone in range.",
+        "The backyard weapon that made garden hoses obsolete."
+      ],
+      medium: [
+        "Pressurized backyard diplomacy.",
+        "Pump, aim, soak the neighborhood.",
+        "Hose? That's cute."
+      ],
+      hard: [
+        "Pump pressure politics.",
+        "Lawn artillery.",
+        "Summer arms race."
+      ]
+    },
     answer: "super soaker",
     altAnswers: ["supersoaker", "super soakers"],
     blurb: "Super Soakers ruled the 90s lawn. Rudolph refuses to pull the sleigh after getting ambushed.",
@@ -178,11 +311,23 @@ const stages = [
     title: "Tech Deck",
     emoji: "🛹",
     boss: true,
-    clues: [
-      "Finger-sized skateboards with real brand logos.",
-      "You ollie on a pencil case between classes.",
-      "The tiny skate craze that lived in every backpack pocket."
-    ],
+    clues: {
+      easy: [
+        "Finger-sized skateboards with real brand logos.",
+        "You ollie on a pencil case between classes.",
+        "The tiny skate craze that lived in every backpack pocket."
+      ],
+      medium: [
+        "Mini decks for max finger trauma.",
+        "Desk skatepark. Hall pass optional.",
+        "Brand logos, thumbnail tricks."
+      ],
+      hard: [
+        "Digit skate culture.",
+        "Pencil-case halfpipe.",
+        "Kickflip or detention."
+      ]
+    },
     answer: "tech deck",
     altAnswers: ["techdeck", "tech decks", "fingerboard", "finger board"],
     blurb: "Tech Decks brought skate culture to your fingertips. Rudolph still cannot land a kickflip.",
@@ -190,7 +335,7 @@ const stages = [
   }
 ];
 
-const STORAGE_KEY = "toy-rebellion-hunt-v5";
+const STORAGE_KEY = "toy-rebellion-hunt-v6";
 
 const PA_LINES = {
   boot: "Attention shoppers… Rudolph's Mad Toy Store Dash is now open.",
@@ -208,7 +353,10 @@ const PA_LINES = {
   correct: (title) => `Price check on victory — ${title} is coming with us!`,
   win: "Midnight Madness complete! All toys secured. Please exit through Gift Wrap.",
   lose: "Store's closing. The other reindeer kept the rest. Rematch tomorrow at open.",
-  bossUnlock: "Attention shoppers: Aisle 12 is open for Midnight Madness. Half the clock. Double the drip. No refunds."
+  bossUnlock:
+    "Attention shoppers: Aisle 12 is open for Midnight Madness. Half the clock. Double the drip. No refunds.",
+  layaway: "Item placed on layaway. Your drip progress is frozen until you return.",
+  glitch: "Security camera glitch in this aisle. Slap FOCUS before the static wins."
 };
 
 let collected = new Set();
@@ -225,6 +373,10 @@ let visibleClues = 1;
 let nextClueAt = null;
 let paEnabled = true;
 let bossUnlockAnnounced = false;
+let layawayUsed = false;
+let layaway = null; // { stageId, visibleClues, remainingMs, nextClueInMs }
+let cameraGlitched = false;
+let opensSinceBoot = 0;
 
 function maxLives() {
   return difficulty ? LEVELS[difficulty].lives : 0;
@@ -250,8 +402,27 @@ function isBossStage(stage) {
   return Boolean(stage?.boss);
 }
 
+function cluesFor(stage) {
+  const pack = stage.clues;
+  if (Array.isArray(pack)) return pack;
+  const level = difficulty || "easy";
+  return pack[level] || pack.easy || [];
+}
+
+function acceptedAnswers(stage) {
+  if (difficulty === "hard") return [stage.answer];
+  if (difficulty === "medium") {
+    return [stage.answer, ...(stage.altAnswers || []).slice(0, 1)];
+  }
+  return [stage.answer, ...(stage.altAnswers || [])];
+}
+
 function clueDripMsFor(stage) {
   return isBossStage(stage) ? CLUE_DRIP_MS / 2 : CLUE_DRIP_MS;
+}
+
+function cardSeconds() {
+  return difficulty ? LEVELS[difficulty].seconds : 0;
 }
 
 function cardSecondsFor(stage) {
@@ -273,6 +444,8 @@ function loadState() {
     huntFinishedAt = data.huntFinishedAt || null;
     gameOver = Boolean(data.gameOver);
     bossUnlockAnnounced = Boolean(data.bossUnlockAnnounced);
+    layawayUsed = Boolean(data.layawayUsed);
+    layaway = data.layaway || null;
     if (typeof data.paEnabled === "boolean") paEnabled = data.paEnabled;
   } catch {
     // Ignore bad local storage and start fresh.
@@ -290,13 +463,11 @@ function saveState() {
       huntFinishedAt,
       gameOver,
       bossUnlockAnnounced,
+      layawayUsed,
+      layaway,
       paEnabled
     })
   );
-}
-
-function cardSeconds() {
-  return difficulty ? LEVELS[difficulty].seconds : 0;
 }
 
 function remainingCardSeconds() {
@@ -326,6 +497,7 @@ function stopCardTimer() {
   cardTimedOut = false;
   visibleClues = 1;
   nextClueAt = null;
+  cameraGlitched = false;
 }
 
 function ensureHuntStarted() {
@@ -390,7 +562,13 @@ function updateLevelUI() {
     status.textContent = "Pick Easy, Medium, or Hard to begin.";
   } else {
     const level = LEVELS[difficulty];
-    status.textContent = `${level.label} selected — ${level.lives} lives, clues drip every 10 seconds.`;
+    const clueNote =
+      difficulty === "hard"
+        ? "cryptic clues, exact names only"
+        : difficulty === "medium"
+          ? "trickier clues"
+          : "friendly clues";
+    status.textContent = `${level.label} selected — ${level.lives} lives, ${clueNote}, drip every 10s.`;
   }
   updateLivesDisplay();
 }
@@ -411,10 +589,11 @@ function renderAisleMap() {
   regularStages().forEach((stage, index) => {
     const node = document.createElement("div");
     const cleared = collected.has(stage.id);
-    node.className = `aisle-node${cleared ? " cleared" : ""}`;
+    const onLayaway = layaway?.stageId === stage.id;
+    node.className = `aisle-node${cleared ? " cleared" : ""}${onLayaway ? " layaway" : ""}`;
     node.innerHTML = `
-      <span class="aisle-emoji">${cleared ? stage.emoji : "🛒"}</span>
-      Aisle ${index + 1}<br>${cleared ? "CLEARED" : "OPEN"}
+      <span class="aisle-emoji">${cleared ? stage.emoji : onLayaway ? "🧾" : "🛒"}</span>
+      Aisle ${index + 1}<br>${cleared ? "CLEARED" : onLayaway ? "LAYAWAY" : "OPEN"}
     `;
     track.appendChild(node);
   });
@@ -436,7 +615,8 @@ function renderAisleMap() {
     } else if (unlocked) {
       status.textContent = "Aisle 12 unlocked — Midnight Madness is live (half timer, double drip).";
     } else {
-      status.textContent = `Clear ${regularStages().length - regularClearedCount()} more aisle${regularStages().length - regularClearedCount() === 1 ? "" : "s"} to unlock Midnight Madness.`;
+      const left = regularStages().length - regularClearedCount();
+      status.textContent = `Clear ${left} more aisle${left === 1 ? "" : "s"} to unlock Midnight Madness.`;
     }
   }
 }
@@ -450,6 +630,8 @@ function setDifficulty(level) {
   huntFinishedAt = null;
   collected = new Set();
   bossUnlockAnnounced = false;
+  layawayUsed = false;
+  layaway = null;
   stopCardTimer();
   saveState();
   updateLevelUI();
@@ -467,6 +649,8 @@ function resetProgress() {
   huntFinishedAt = null;
   lives = maxLives();
   bossUnlockAnnounced = false;
+  layawayUsed = false;
+  layaway = null;
   stopCardTimer();
   saveState();
   updateLevelUI();
@@ -485,23 +669,32 @@ function updateCardTimerDisplay() {
   timerEl.classList.toggle("urgent", remaining <= 5 && !cardTimedOut);
 }
 
+function scrambleText(text) {
+  const glyphs = "░▒▓█▄▀■□▪▫#@$%*+=?/\\|";
+  return text
+    .split("")
+    .map((ch) => (ch === " " ? " " : glyphs[Math.floor(Math.random() * glyphs.length)]))
+    .join("");
+}
+
 function renderClueList(stage) {
   const list = document.getElementById("clue-list");
   const drip = document.getElementById("clue-drip");
   if (!list) return;
 
-  const shown = stage.clues.slice(0, visibleClues);
-  list.innerHTML = shown.map((c) => `<li>${c}</li>`).join("");
+  const clues = cluesFor(stage);
+  const shown = clues.slice(0, visibleClues);
+  list.innerHTML = shown
+    .map((c) => `<li class="${cameraGlitched ? "glitched" : ""}">${cameraGlitched ? scrambleText(c) : c}</li>`)
+    .join("");
 
   if (drip) {
-    const locked = stage.clues.length - visibleClues;
+    const locked = clues.length - visibleClues;
     if (locked > 0 && !cardTimedOut) {
       const secs = nextClueAt
         ? Math.max(0, Math.ceil((nextClueAt - Date.now()) / 1000))
-        : Math.ceil(CLUE_DRIP_MS / 1000);
-      const dripMs = clueDripMsFor(stage);
+        : Math.ceil(clueDripMsFor(stage) / 1000);
       drip.textContent = `+${locked} more clue${locked === 1 ? "" : "s"} unlock in ${secs}s${isBossStage(stage) ? " (double speed)" : ""}`;
-      drip.dataset.dripMs = String(dripMs);
     } else if (locked > 0) {
       drip.textContent = "";
     } else {
@@ -512,15 +705,64 @@ function renderClueList(stage) {
 
 function maybeUnlockClue(stage) {
   if (cardTimedOut || collected.has(stage.id)) return;
-  if (visibleClues >= stage.clues.length) return;
+  const clues = cluesFor(stage);
+  if (visibleClues >= clues.length) return;
   if (!nextClueAt || Date.now() < nextClueAt) {
     renderClueList(stage);
     return;
   }
   visibleClues += 1;
-  nextClueAt =
-    visibleClues < stage.clues.length ? Date.now() + clueDripMsFor(stage) : null;
+  nextClueAt = visibleClues < clues.length ? Date.now() + clueDripMsFor(stage) : null;
   renderClueList(stage);
+}
+
+function clearCameraGlitch(stage) {
+  cameraGlitched = false;
+  const overlay = document.getElementById("glitch-overlay");
+  if (overlay) overlay.remove();
+  renderClueList(stage);
+  announce("Camera focused. Clues restored — clock never stopped.", { speak: false });
+}
+
+function maybeStartCameraGlitch(stage) {
+  cameraGlitched = Math.random() < GLITCH_CHANCE;
+  if (!cameraGlitched) return;
+
+  announce(PA_LINES.glitch);
+  const body = document.getElementById("modal-body");
+  if (!body || document.getElementById("glitch-overlay")) return;
+
+  const overlay = document.createElement("div");
+  overlay.id = "glitch-overlay";
+  overlay.className = "glitch-overlay";
+  overlay.innerHTML = `
+    <p>SECURITY CAM GLITCH</p>
+    <p class="glitch-sub">Static ate your clues. Timer is still ticking.</p>
+    <button type="button" class="tacky-btn" id="focus-cam">FOCUS</button>
+  `;
+  body.appendChild(overlay);
+  document.getElementById("focus-cam").onclick = () => clearCameraGlitch(stage);
+  renderClueList(stage);
+}
+
+function putOnLayaway(stage) {
+  if (layawayUsed || cardTimedOut || collected.has(stage.id) || gameOver) return;
+  const remainingMs = Math.max(0, (cardEndsAt || Date.now()) - Date.now());
+  const nextClueInMs =
+    nextClueAt && nextClueAt > Date.now() ? nextClueAt - Date.now() : null;
+
+  layaway = {
+    stageId: stage.id,
+    visibleClues,
+    remainingMs,
+    nextClueInMs
+  };
+  layawayUsed = true;
+  saveState();
+  announce(PA_LINES.layaway);
+  closeModal();
+  renderStages();
+  renderAisleMap();
 }
 
 function loseLife(reason) {
@@ -550,6 +792,13 @@ function onCardTimeout(stage) {
   }
   cardEndsAt = null;
   nextClueAt = null;
+  cameraGlitched = false;
+  document.getElementById("glitch-overlay")?.remove();
+
+  if (layaway?.stageId === stage.id) {
+    layaway = null;
+    saveState();
+  }
 
   announce(pick(PA_LINES.timeout));
   const outOfLives = loseLife("timeout");
@@ -569,18 +818,31 @@ function onCardTimeout(stage) {
   `;
 }
 
-function startCardTimer(stage) {
+function startCardTimer(stage, resume = null) {
   stopCardTimer();
   cardTimedOut = false;
-  visibleClues = 1;
-  const dripMs = clueDripMsFor(stage);
-  nextClueAt = stage.clues.length > 1 ? Date.now() + dripMs : null;
-  cardEndsAt = Date.now() + cardSecondsFor(stage) * 1000;
+  const clues = cluesFor(stage);
+
+  if (resume) {
+    visibleClues = Math.min(Math.max(1, resume.visibleClues || 1), clues.length);
+    cardEndsAt = Date.now() + Math.max(1000, resume.remainingMs || cardSecondsFor(stage) * 1000);
+    nextClueAt =
+      visibleClues < clues.length
+        ? Date.now() + (resume.nextClueInMs ?? clueDripMsFor(stage))
+        : null;
+  } else {
+    visibleClues = 1;
+    const dripMs = clueDripMsFor(stage);
+    nextClueAt = clues.length > 1 ? Date.now() + dripMs : null;
+    cardEndsAt = Date.now() + cardSecondsFor(stage) * 1000;
+  }
+
   updateCardTimerDisplay();
   renderClueList(stage);
   timerId = setInterval(() => {
     updateCardTimerDisplay();
     maybeUnlockClue(stage);
+    if (cameraGlitched) renderClueList(stage);
     if (remainingCardSeconds() <= 0) {
       onCardTimeout(stage);
     }
@@ -601,10 +863,7 @@ function showBrag(result, reason) {
   const body = document.getElementById("brag-body");
   const level = LEVELS[difficulty];
   const line = bragLine(result);
-  const title =
-    result === "win"
-      ? "🎉 REBELLION COMPLETE!"
-      : "💀 GAME OVER";
+  const title = result === "win" ? "🎉 REBELLION COMPLETE!" : "💀 GAME OVER";
   const subtitle =
     result === "win"
       ? "You cleared every aisle and survived Midnight Madness."
@@ -705,26 +964,32 @@ function renderStages() {
   stages.forEach((stage) => {
     const card = document.createElement("div");
     const solved = collected.has(stage.id);
+    const onLayaway = layaway?.stageId === stage.id;
     const bossLocked = isBossStage(stage) && !isBossUnlocked() && !solved;
     const locked = (gameOver && !solved) || bossLocked;
-    card.className = `stage-card${solved ? " solved" : ""}${locked ? " locked" : ""}${isBossStage(stage) ? " boss-card" : ""}`;
+    card.className = `stage-card${solved ? " solved" : ""}${locked ? " locked" : ""}${isBossStage(stage) ? " boss-card" : ""}${onLayaway ? " layaway-card" : ""}`;
     const title = solved
       ? stage.title
       : isBossStage(stage)
         ? "Midnight Madness"
-        : "Mystery Toy";
+        : onLayaway
+          ? "On Layaway"
+          : "Mystery Toy";
     const status = solved
       ? "✅ COLLECTED"
       : bossLocked
         ? "🔒 CLEAR 11 AISLES FIRST"
         : locked
           ? "🔒 LOCKED"
-          : isBossStage(stage)
-            ? "⚡ BOSS RUSH — CLICK TO START"
-            : "Click to investigate!";
+          : onLayaway
+            ? "🧾 LAYAWAY — TAP TO RESUME"
+            : isBossStage(stage)
+              ? "⚡ BOSS RUSH — CLICK TO START"
+              : "Click to investigate!";
     card.innerHTML = `
       ${isBossStage(stage) ? '<div class="boss-badge">AISLE 12 BOSS</div>' : ""}
-      <div class="stage-emoji">${solved || !isBossStage(stage) ? stage.emoji : "⚡"}</div>
+      ${onLayaway && !solved ? '<div class="boss-badge layaway-badge">LAYAWAY</div>' : ""}
+      <div class="stage-emoji">${solved || (!isBossStage(stage) && !onLayaway) ? stage.emoji : onLayaway ? "🧾" : "⚡"}</div>
       <h3>${title}</h3>
       <p>${stage.year}</p>
       <p>${status}</p>
@@ -819,15 +1084,27 @@ function openStage(stage) {
   }
 
   ensureHuntStarted();
-  announce(stage.paOpen || `Now investigating a mystery toy from ${stage.year}.`);
+  opensSinceBoot += 1;
+  const resumingLayaway = layaway?.stageId === stage.id;
+  announce(
+    resumingLayaway
+      ? "Layaway pickup at customer service — drip progress restored."
+      : stage.paOpen || `Now investigating a mystery toy from ${stage.year}.`
+  );
 
-  const seconds = cardSecondsFor(stage);
+  const resume = resumingLayaway ? { ...layaway } : null;
+
+  const seconds = resume
+    ? Math.max(1, Math.ceil((resume.remainingMs || 0) / 1000))
+    : cardSecondsFor(stage);
   const boss = isBossStage(stage);
   document.querySelector("#modal .modal-content")?.classList.toggle("boss-modal", boss);
 
+  const canLayaway = !layawayUsed && !boss;
   body.innerHTML = `
     <h2>${boss ? `⚡ Midnight Madness (${stage.year})` : heading}</h2>
     ${boss ? `<p class="boss-badge">HALF TIMER · DOUBLE DRIP</p>` : ""}
+    ${resumingLayaway ? `<p class="boss-badge layaway-badge">LAYAWAY RESUMED</p>` : ""}
     <div class="card-timer-panel">
       <div class="hud-label">${LEVELS[difficulty].label.toUpperCase()} ${boss ? "BOSS " : ""}TIMER</div>
       <div id="card-timer">${seconds}</div>
@@ -837,32 +1114,68 @@ function openStage(stage) {
     <ul id="clue-list"></ul>
     <p id="clue-drip" class="clue-drip"></p>
     <p>What was the toy?</p>
-    <input type="text" id="guess" placeholder="Type the toy name..." autocomplete="off" />
-    <button class="tacky-btn" id="submit-guess">SUBMIT GUESS</button>
+    <input type="text" id="guess" placeholder="${difficulty === "hard" ? "Exact toy name..." : "Type the toy name..."}" autocomplete="off" />
+    <div class="modal-actions">
+      <button class="tacky-btn" id="submit-guess">SUBMIT GUESS</button>
+      ${
+        canLayaway
+          ? `<button type="button" class="tacky-btn secondary" id="layaway-btn">🧾 PUT ON LAYAWAY</button>`
+          : layawayUsed
+            ? `<p class="layaway-note">Layaway already used this run.</p>`
+            : ""
+      }
+    </div>
     <p id="feedback"></p>
   `;
 
   const submit = document.getElementById("submit-guess");
   const guessInput = document.getElementById("guess");
+  const layawayBtn = document.getElementById("layaway-btn");
   if (submit && guessInput) {
     submit.onclick = () => checkAnswer(stage.id);
     guessInput.addEventListener("keydown", (event) => {
       if (event.key === "Enter") checkAnswer(stage.id);
     });
   }
+  if (layawayBtn) {
+    layawayBtn.onclick = () => putOnLayaway(stage);
+  }
 
   showOverlay(modal);
-  startCardTimer(stage);
-  // Focus after the overlay is pinned so mobile browsers don't scroll the page away.
+  startCardTimer(stage, resume);
+  maybeStartCameraGlitch(stage);
   setTimeout(() => guessInput?.focus({ preventScroll: true }), 50);
+  renderStages();
 }
 
 function closeModal() {
   const modal = document.getElementById("modal");
+  const stage = stages.find((s) => s.id === activeStageId);
+
+  // Re-freeze layaway progress if the shopper backs out mid-pickup.
+  if (
+    stage &&
+    layaway?.stageId === stage.id &&
+    !collected.has(stage.id) &&
+    !cardTimedOut &&
+    !gameOver &&
+    cardEndsAt
+  ) {
+    layaway = {
+      stageId: stage.id,
+      visibleClues,
+      remainingMs: Math.max(0, cardEndsAt - Date.now()),
+      nextClueInMs: nextClueAt && nextClueAt > Date.now() ? nextClueAt - Date.now() : null
+    };
+    saveState();
+  }
+
   document.querySelector("#modal .modal-content")?.classList.remove("boss-modal");
   hideOverlay(modal);
   stopCardTimer();
   activeStageId = null;
+  renderStages();
+  renderAisleMap();
 }
 
 function normalizeGuess(value) {
@@ -888,13 +1201,19 @@ function checkAnswer(id) {
     return;
   }
 
-  const accepted = [stage.answer, ...stage.altAnswers].map(normalizeGuess);
-  const correct = accepted.some(
-    (answer) => guess === answer || guess.includes(answer) || answer.includes(guess)
-  );
+  const accepted = acceptedAnswers(stage).map(normalizeGuess);
+  const correct =
+    difficulty === "hard"
+      ? accepted.some((answer) => guess === answer)
+      : accepted.some(
+          (answer) => guess === answer || guess.includes(answer) || answer.includes(guess)
+        );
 
   if (correct) {
     collected.add(id);
+    if (layaway?.stageId === id) {
+      layaway = null;
+    }
     stopCardTimer();
     feedback.innerHTML = `<strong class="ok">CORRECT! ${stage.blurb}</strong>`;
     announce(PA_LINES.correct(stage.title));

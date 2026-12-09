@@ -738,21 +738,17 @@ function renderStages() {
   renderAisleMap();
 }
 
-let savedScrollY = 0;
-
 function showOverlay(modal) {
   if (!modal) return;
-  if (!document.body.classList.contains("modal-open")) {
-    savedScrollY = window.scrollY || window.pageYOffset || 0;
-    document.body.classList.add("modal-open");
-    document.body.style.top = `-${savedScrollY}px`;
-    document.body.style.position = "fixed";
-    document.body.style.width = "100%";
-  }
+  document.documentElement.classList.add("modal-open");
+  document.body.classList.add("modal-open");
   modal.classList.remove("hidden");
   modal.scrollTop = 0;
+  const panel = modal.querySelector(".modal-content");
+  if (panel) panel.scrollTop = 0;
   requestAnimationFrame(() => {
     modal.scrollTop = 0;
+    if (panel) panel.scrollTop = 0;
   });
 }
 
@@ -762,12 +758,9 @@ function hideOverlay(modal) {
   const anyOpen = [...document.querySelectorAll(".modal")].some(
     (el) => !el.classList.contains("hidden")
   );
-  if (!anyOpen && document.body.classList.contains("modal-open")) {
+  if (!anyOpen) {
+    document.documentElement.classList.remove("modal-open");
     document.body.classList.remove("modal-open");
-    document.body.style.position = "";
-    document.body.style.top = "";
-    document.body.style.width = "";
-    window.scrollTo(0, savedScrollY);
   }
 }
 

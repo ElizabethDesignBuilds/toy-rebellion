@@ -32,7 +32,6 @@ body {
     radial-gradient(circle at 50% 118%, rgba(255, 209, 102, 0.35) 0%, transparent 42%),
     linear-gradient(180deg, var(--sunset-top) 0%, #4a1942 28%, var(--sunset-mid) 58%, var(--sunset-low) 78%, #7c2d12 100%);
   background-attachment: fixed;
-  animation: sky-breathe 14s ease-in-out infinite alternate;
 }
 
 body::before {
@@ -65,11 +64,6 @@ body::after {
     radial-gradient(2px 2px at 45% 55%, rgba(255, 255, 255, 0.55) 0, transparent 100%);
   animation: snowfall 18s linear infinite;
   opacity: 0.7;
-}
-
-@keyframes sky-breathe {
-  from { filter: saturate(1) brightness(1); }
-  to { filter: saturate(1.08) brightness(1.05); }
 }
 
 @keyframes snowfall {
@@ -646,11 +640,11 @@ h2 {
   background: rgba(10, 6, 4, 0.82);
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  padding: max(16px, 4vh) 12px 24px;
+  padding: 16px;
   z-index: 10000;
 }
 
@@ -658,9 +652,9 @@ h2 {
   display: none;
 }
 
+html.modal-open,
 body.modal-open {
   overflow: hidden;
-  touch-action: none;
 }
 
 .modal-content {
@@ -669,16 +663,18 @@ body.modal-open {
     linear-gradient(165deg, #fff7e8, #ffd166 120%);
   border: 4px solid var(--crimson);
   border-radius: 24px;
-  padding: 30px;
+  padding: 24px 22px 28px;
   max-width: 600px;
   width: min(92vw, 600px);
-  margin: 0 auto;
+  margin: auto;
   position: relative;
   font-size: 1.1rem;
   color: var(--bark);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   animation: rise-in 0.35s ease-out;
-  max-height: none;
+  max-height: min(88dvh, 88vh);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .modal-content h2 {

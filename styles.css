@@ -752,7 +752,7 @@ body.modal-open {
     linear-gradient(165deg, #fff7e8, #ffd166 120%);
   border: 4px solid var(--crimson);
   border-radius: 24px;
-  padding: 24px 22px 28px;
+  padding: 0;
   max-width: 600px;
   width: min(92vw, 600px);
   margin: auto;
@@ -762,28 +762,71 @@ body.modal-open {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   animation: rise-in 0.35s ease-out;
   max-height: min(88dvh, 88vh);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-#modal-body {
+.modal-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 28px 22px 28px;
+}
+
+#modal-body,
+#brag-body {
   position: relative;
   min-height: 120px;
+  padding-right: 28px;
 }
 
 .modal-content h2 {
   color: var(--crimson);
   font-family: 'Cinzel Decorative', serif;
+  margin-top: 0;
+  padding-right: 1.5rem;
 }
 
 .close {
   position: absolute;
-  top: 8px;
-  right: 16px;
-  font-size: 36px;
-  cursor: pointer;
-  color: var(--crimson);
+  top: 10px;
+  right: 10px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 247, 232, 0.92);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  font-size: 28px;
+  font-family: inherit;
   line-height: 1;
+  color: var(--crimson);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.close:hover {
+  background: #fff;
+  transform: scale(1.05);
+}
+
+.close:active {
+  transform: scale(0.96);
+}
+
+.close:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }
 
 input[type="text"] {

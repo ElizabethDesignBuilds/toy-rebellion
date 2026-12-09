@@ -921,10 +921,12 @@ function init() {
   });
 
   document.querySelectorAll(".close").forEach((el) => {
-    el.onclick = () => {
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
       if (el.dataset.close === "brag") closeBrag();
       else closeModal();
-    };
+    });
   });
 
   const paToggle = document.getElementById("pa-toggle");
@@ -1009,11 +1011,11 @@ function showOverlay(modal) {
   document.body.classList.add("modal-open");
   modal.classList.remove("hidden");
   modal.scrollTop = 0;
-  const panel = modal.querySelector(".modal-content");
-  if (panel) panel.scrollTop = 0;
+  const scroller = modal.querySelector(".modal-scroll");
+  if (scroller) scroller.scrollTop = 0;
   requestAnimationFrame(() => {
     modal.scrollTop = 0;
-    if (panel) panel.scrollTop = 0;
+    if (scroller) scroller.scrollTop = 0;
   });
 }
 

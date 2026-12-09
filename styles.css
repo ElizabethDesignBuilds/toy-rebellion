@@ -83,8 +83,7 @@ header,
 #hud,
 .aisle-map,
 .stages-grid,
-footer,
-.modal {
+footer {
   position: relative;
   z-index: 1;
 }

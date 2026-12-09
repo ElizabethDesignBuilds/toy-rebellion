@@ -2,9 +2,9 @@ const CLUE_DRIP_MS = 10000;
 const GLITCH_CHANCE = 0.38;
 
 const LEVELS = {
-  easy: { label: "Easy", seconds: 60, lives: 5 },
-  medium: { label: "Medium", seconds: 35, lives: 3 },
-  hard: { label: "Hard", seconds: 15, lives: 2 }
+  easy: { label: "Easy", seconds: 60, lives: 5, layaways: 3 },
+  medium: { label: "Medium", seconds: 35, lives: 3, layaways: 2 },
+  hard: { label: "Hard", seconds: 15, lives: 2, layaways: 1 }
 };
 
 const stages = [
@@ -335,7 +335,7 @@ const stages = [
   }
 ];
 
-const STORAGE_KEY = "toy-rebellion-hunt-v6";
+const STORAGE_KEY = "toy-rebellion-hunt-v7";
 
 const PA_LINES = {
   boot: "Attention shoppers… Rudolph's Mad Toy Store Dash is now open.",
@@ -373,13 +373,18 @@ let visibleClues = 1;
 let nextClueAt = null;
 let paEnabled = true;
 let bossUnlockAnnounced = false;
-let layawayUsed = false;
+let layawaysRemaining = 0;
 let layaway = null; // { stageId, visibleClues, remainingMs, nextClueInMs }
 let cameraGlitched = false;
 let opensSinceBoot = 0;
+let clueExitLocked = false;
 
 function maxLives() {
   return difficulty ? LEVELS[difficulty].lives : 0;
+}
+
+function maxLayaways() {
+  return difficulty ? LEVELS[difficulty].layaways : 0;
 }
 
 function regularStages() {
@@ -439,12 +444,15 @@ function loadState() {
     if (data.difficulty && LEVELS[data.difficulty]) {
       difficulty = data.difficulty;
       lives = typeof data.lives === "number" ? data.lives : LEVELS[difficulty].lives;
+      layawaysRemaining =
+        typeof data.layawaysRemaining === "number"
+          ? data.layawaysRemaining
+          : LEVELS[difficulty].layaways;
     }
     huntStartedAt = data.huntStartedAt || null;
     huntFinishedAt = data.huntFinishedAt || null;
     gameOver = Boolean(data.gameOver);
     bossUnlockAnnounced = Boolean(data.bossUnlockAnnounced);
-    layawayUsed = Boolean(data.layawayUsed);
     layaway = data.layaway || null;
     if (typeof data.paEnabled === "boolean") paEnabled = data.paEnabled;
   } catch {
@@ -463,7 +471,7 @@ function saveState() {
       huntFinishedAt,
       gameOver,
       bossUnlockAnnounced,
-      layawayUsed,
+      layawaysRemaining,
       layaway,
       paEnabled
     })
@@ -552,6 +560,16 @@ function updateLivesDisplay() {
   el.textContent = hearts || "🖤";
 }
 
+function setClueCloseEnabled(enabled) {
+  clueExitLocked = !enabled;
+  const closeBtn = document.querySelector('#modal .close[data-close="clue"]');
+  if (!closeBtn) return;
+  closeBtn.hidden = !enabled;
+  closeBtn.disabled = !enabled;
+  closeBtn.setAttribute("aria-hidden", enabled ? "false" : "true");
+  document.getElementById("modal")?.classList.toggle("exit-locked", !enabled);
+}
+
 function updateLevelUI() {
   document.querySelectorAll(".level-btn").forEach((btn) => {
     btn.classList.toggle("selected", btn.dataset.level === difficulty);
@@ -568,9 +586,20 @@ function updateLevelUI() {
         : difficulty === "medium"
           ? "trickier clues"
           : "friendly clues";
-    status.textContent = `${level.label} selected — ${level.lives} lives, ${clueNote}, drip every 10s.`;
+    status.textContent = `${level.label} selected — ${level.lives} lives, ${level.layaways} layaway${level.layaways === 1 ? "" : "s"}, ${clueNote}. No X on open cards — layaway or finish.`;
   }
   updateLivesDisplay();
+  updateLayawayDisplay();
+}
+
+function updateLayawayDisplay() {
+  const el = document.getElementById("layaway-display");
+  if (!el) return;
+  if (!difficulty) {
+    el.textContent = "—";
+    return;
+  }
+  el.textContent = `${layawaysRemaining} / ${maxLayaways()}`;
 }
 
 function maybeAnnounceBossUnlock() {
@@ -625,19 +654,19 @@ function setDifficulty(level) {
   if (!LEVELS[level]) return;
   difficulty = level;
   lives = LEVELS[level].lives;
+  layawaysRemaining = LEVELS[level].layaways;
   gameOver = false;
   huntStartedAt = null;
   huntFinishedAt = null;
   collected = new Set();
   bossUnlockAnnounced = false;
-  layawayUsed = false;
   layaway = null;
   stopCardTimer();
   saveState();
   updateLevelUI();
   renderStages();
   renderAisleMap();
-  closeModal();
+  closeModal({ force: true });
   closeBrag();
   announce(PA_LINES.level(LEVELS[level].label));
 }
@@ -648,15 +677,15 @@ function resetProgress() {
   huntStartedAt = null;
   huntFinishedAt = null;
   lives = maxLives();
+  layawaysRemaining = maxLayaways();
   bossUnlockAnnounced = false;
-  layawayUsed = false;
   layaway = null;
   stopCardTimer();
   saveState();
   updateLevelUI();
   renderStages();
   renderAisleMap();
-  closeModal();
+  closeModal({ force: true });
   closeBrag();
   announce("Cart emptied. Fresh Mad Toy Store Dash whenever you're ready.");
 }
@@ -746,10 +775,20 @@ function maybeStartCameraGlitch(stage) {
 }
 
 function putOnLayaway(stage) {
-  if (layawayUsed || cardTimedOut || collected.has(stage.id) || gameOver) return;
+  if (cardTimedOut || collected.has(stage.id) || gameOver) return;
+
+  const alreadyThis = layaway?.stageId === stage.id;
+  const otherFrozen = layaway && layaway.stageId !== stage.id;
+  if (otherFrozen) return;
+  if (!alreadyThis && layawaysRemaining <= 0) return;
+
   const remainingMs = Math.max(0, (cardEndsAt || Date.now()) - Date.now());
   const nextClueInMs =
     nextClueAt && nextClueAt > Date.now() ? nextClueAt - Date.now() : null;
+
+  if (!alreadyThis) {
+    layawaysRemaining = Math.max(0, layawaysRemaining - 1);
+  }
 
   layaway = {
     stageId: stage.id,
@@ -757,10 +796,14 @@ function putOnLayaway(stage) {
     remainingMs,
     nextClueInMs
   };
-  layawayUsed = true;
   saveState();
-  announce(PA_LINES.layaway);
-  closeModal();
+  announce(
+    alreadyThis
+      ? "Back on layaway — progress frozen again."
+      : PA_LINES.layaway
+  );
+  closeModal({ force: true });
+  updateLayawayDisplay();
   renderStages();
   renderAisleMap();
 }
@@ -776,7 +819,7 @@ function loseLife(reason) {
     huntFinishedAt = Date.now();
     saveState();
     stopCardTimer();
-    closeModal();
+    closeModal({ force: true });
     showBrag("lose", reason);
     return true;
   }
@@ -814,8 +857,9 @@ function onCardTimeout(stage) {
       <div id="card-timer">0</div>
     </div>
     <p><strong>Too slow!</strong> Lost 1 life. ${lives} left.</p>
-    <p>Close this and open the card again for another ${cardSecondsFor(stage)}-second shot.</p>
+    <p>Hit the X and open the card again for another ${cardSecondsFor(stage)}-second shot.</p>
   `;
+  setClueCloseEnabled(true);
 }
 
 function startCardTimer(stage, resume = null) {
@@ -1042,6 +1086,7 @@ function openStage(stage) {
 
   if (!difficulty) {
     stopCardTimer();
+    setClueCloseEnabled(true);
     body.innerHTML = `
       <h2>${heading}</h2>
       <p><strong>Pick a level first!</strong></p>
@@ -1053,6 +1098,7 @@ function openStage(stage) {
 
   if (gameOver && !isSolved) {
     stopCardTimer();
+    setClueCloseEnabled(true);
     body.innerHTML = `
       <h2>${heading}</h2>
       <p><strong>Hunt's over.</strong> You're out of lives.</p>
@@ -1064,6 +1110,7 @@ function openStage(stage) {
 
   if (isBossStage(stage) && !isBossUnlocked() && !isSolved) {
     stopCardTimer();
+    setClueCloseEnabled(true);
     body.innerHTML = `
       <h2>⚡ Midnight Madness (Aisle 12)</h2>
       <p><strong>Still locked.</strong></p>
@@ -1076,6 +1123,7 @@ function openStage(stage) {
 
   if (isSolved) {
     stopCardTimer();
+    setClueCloseEnabled(true);
     body.innerHTML = `
       <h2>${heading}</h2>
       <p><strong>ALREADY COLLECTED!</strong></p>
@@ -1102,11 +1150,23 @@ function openStage(stage) {
   const boss = isBossStage(stage);
   document.querySelector("#modal .modal-content")?.classList.toggle("boss-modal", boss);
 
-  const canLayaway = !layawayUsed && !boss;
+  const otherFrozen = layaway && layaway.stageId !== stage.id;
+  let layawayControls = "";
+  if (resumingLayaway) {
+    layawayControls = `<button type="button" class="tacky-btn secondary" id="layaway-btn">🧾 RETURN TO LAYAWAY</button>`;
+  } else if (otherFrozen) {
+    layawayControls = `<p class="layaway-note">Pickup your layaway aisle first (${layawaysRemaining} left).</p>`;
+  } else if (layawaysRemaining > 0) {
+    layawayControls = `<button type="button" class="tacky-btn secondary" id="layaway-btn">🧾 PUT ON LAYAWAY (${layawaysRemaining} left)</button>`;
+  } else {
+    layawayControls = `<p class="layaway-note">No layaways left — solve it or ride out the timer.</p>`;
+  }
+
   body.innerHTML = `
     <h2>${boss ? `⚡ Midnight Madness (${stage.year})` : heading}</h2>
     ${boss ? `<p class="boss-badge">HALF TIMER · DOUBLE DRIP</p>` : ""}
     ${resumingLayaway ? `<p class="boss-badge layaway-badge">LAYAWAY RESUMED</p>` : ""}
+    <p class="layaway-lock-note">No X while this aisle is open — layaway, solve, or timeout.</p>
     <div class="card-timer-panel">
       <div class="hud-label">${LEVELS[difficulty].label.toUpperCase()} ${boss ? "BOSS " : ""}TIMER</div>
       <div id="card-timer">${seconds}</div>
@@ -1119,13 +1179,7 @@ function openStage(stage) {
     <input type="text" id="guess" placeholder="${difficulty === "hard" ? "Exact toy name..." : "Type the toy name..."}" autocomplete="off" />
     <div class="modal-actions">
       <button class="tacky-btn" id="submit-guess">SUBMIT GUESS</button>
-      ${
-        canLayaway
-          ? `<button type="button" class="tacky-btn secondary" id="layaway-btn">🧾 PUT ON LAYAWAY</button>`
-          : layawayUsed
-            ? `<p class="layaway-note">Layaway already used this run.</p>`
-            : ""
-      }
+      ${layawayControls}
     </div>
     <p id="feedback"></p>
   `;
@@ -1144,35 +1198,19 @@ function openStage(stage) {
   }
 
   showOverlay(modal);
+  setClueCloseEnabled(false);
   startCardTimer(stage, resume);
   maybeStartCameraGlitch(stage);
   setTimeout(() => guessInput?.focus({ preventScroll: true }), 50);
   renderStages();
 }
 
-function closeModal() {
+function closeModal({ force = false } = {}) {
+  if (clueExitLocked && !force) return;
+
   const modal = document.getElementById("modal");
-  const stage = stages.find((s) => s.id === activeStageId);
-
-  // Re-freeze layaway progress if the shopper backs out mid-pickup.
-  if (
-    stage &&
-    layaway?.stageId === stage.id &&
-    !collected.has(stage.id) &&
-    !cardTimedOut &&
-    !gameOver &&
-    cardEndsAt
-  ) {
-    layaway = {
-      stageId: stage.id,
-      visibleClues,
-      remainingMs: Math.max(0, cardEndsAt - Date.now()),
-      nextClueInMs: nextClueAt && nextClueAt > Date.now() ? nextClueAt - Date.now() : null
-    };
-    saveState();
-  }
-
   document.querySelector("#modal .modal-content")?.classList.remove("boss-modal");
+  setClueCloseEnabled(true);
   hideOverlay(modal);
   stopCardTimer();
   activeStageId = null;
@@ -1217,6 +1255,7 @@ function checkAnswer(id) {
       layaway = null;
     }
     stopCardTimer();
+    setClueCloseEnabled(true);
     feedback.innerHTML = `<strong class="ok">CORRECT! ${stage.blurb}</strong>`;
     announce(PA_LINES.correct(stage.title));
     saveState();
@@ -1227,7 +1266,7 @@ function checkAnswer(id) {
       huntFinishedAt = Date.now();
       saveState();
       setTimeout(() => {
-        closeModal();
+        closeModal({ force: true });
         showBrag("win");
       }, 700);
     } else {
@@ -1272,5 +1311,13 @@ window.onclick = (e) => {
   if (e.target.id === "modal") closeModal();
   if (e.target.id === "brag-modal") closeBrag();
 };
+
+window.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const clueOpen = !document.getElementById("modal")?.classList.contains("hidden");
+  const bragOpen = !document.getElementById("brag-modal")?.classList.contains("hidden");
+  if (bragOpen) closeBrag();
+  else if (clueOpen) closeModal();
+});
 
 init();

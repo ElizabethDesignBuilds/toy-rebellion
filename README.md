@@ -9,7 +9,8 @@ Interactive timed scavenger hunt for the MAXX Potential Tack-a-Thon (Reindeer Re
 - Harder matching on Hard (exact toy name) and Medium (fewer aliases)
 - Lives: Easy 5, Medium 3, Hard 2 — wrong guesses and timeouts cost a life
 - Clue drip: first clue shows immediately, more unlock every 10 seconds
-- **Layaway Lock** (once per run): freeze a card's timer and drip progress, resume later
+- **No X on open cards** — leave only by Layaway, solving, or timeout (X returns after solve / timeout)
+- **Layaway Lock**: Easy 3 / Medium 2 / Hard 1 freezes per run (one aisle frozen at a time)
 - **Security Camera Glitch**: random static scramble — slap FOCUS to restore clues (timer keeps ticking)
 - End-screen brag with level, toys, lives left, time, and a copyable boast
 - Mall PA announcer (on-screen + optional browser voice)
@@ -20,7 +21,7 @@ Interactive timed scavenger hunt for the MAXX Potential Tack-a-Thon (Reindeer Re
 ## How to play
 1. Pick **Easy**, **Medium**, or **Hard**
 2. Clear the 11 regular aisles — timers start and clues drip in
-3. Optional: **Put on Layaway** once per run to pause a tough aisle and come back
+3. Can't X out of an open card: **Put on Layaway**, solve it, or ride the timer
 4. If the camera glitches, hit **FOCUS** before the clock runs out
 5. Unlock **Midnight Madness** in Aisle 12 (half the time, double drip speed)
 6. Survive the boss rush for the victory brag — or copy your defeat line and rematch
@@ -34,4 +35,4 @@ Push to GitHub and use GitHub Pages from the `main` branch root.
 Live GitHub Pages: https://elizabethdesignbuilds.github.io/toy-rebellion/
 
 ## Customize
-Edit `stages`, `LEVELS`, and `CLUE_DRIP_MS` in `script.js` to change toys, timers, lives, or clue pacing.
+Edit `stages`, `LEVELS`, and `CLUE_DRIP_MS` in `script.js` to change toys, timers, lives, layaways, or clue pacing.

@@ -20,14 +20,14 @@ const stages = [
         "The must-have toy that caused riots at Christmas 1996."
       ],
       medium: [
-        "A red laugh machine that caused store stampedes.",
-        "One poke and the whole living room cracks up.",
-        "Christmas 1996's most fought-over shelf item."
+        "Sesame Street's breakout star caused actual parking-lot brawls.",
+        "Parents paid scalpers triple so a plush would cackle on Christmas morning.",
+        "Tyco's holiday nightmare: one laugh track, zero shelf stock."
       ],
       hard: [
-        "Red. Ticklish. Pure parental chaos.",
-        "The giggle that emptied toy aisles.",
-        "Holiday riot fuel, mid-90s edition."
+        "Hasbro didn't make this riot — Tyco did, winter of '96.",
+        "The only toy that turned a children's show into a mugshot reel.",
+        "Scalpers, mugshots, and one Sesame laugh track — winter of the stampede."
       ]
     },
     answer: "tickle me elmo",
@@ -47,14 +47,14 @@ const stages = [
         "Kids everywhere were obsessed with not killing their egg-shaped friend."
       ],
       medium: [
-        "A beeping pocket roommate that needs constant care.",
-        "Neglect it and you're starting over from an egg.",
-        "Classroom distraction shaped like breakfast."
+        "Bandai's Japanese import taught a generation virtual grief.",
+        "Teachers confiscated it for beeping mid-math; you restarted from zero.",
+        "A keychain that demanded feeding more than your actual goldfish."
       ],
       hard: [
-        "Keychain lifeform. High maintenance.",
-        "Feed / clean / panic loop.",
-        "1997's tiniest guilt trip."
+        "Named like a cute snack. Died like a solemn duty.",
+        "LCD guilt. Three buttons. Eternal reset.",
+        "Bandai's egg-shaped hostage situation, imported '97."
       ]
     },
     answer: "tamagotchi",
@@ -74,14 +74,14 @@ const stages = [
         "The talking toy that parents banned from bedrooms at night."
       ],
       medium: [
-        "Starts in gibberish, ends knowing too much.",
-        "Fuzzy chatterbox with big ears and bigger vibes.",
-        "Banned from nightstands for whispering after lights out."
+        "Tiger Electronics shipped a soft linguist that learned your household slang.",
+        "Parents unplugged bedrooms after it spoke English unprompted at 2 a.m.",
+        "Owl ears, secret dialect, then it snitched your vocabulary back."
       ],
       hard: [
-        "Furbish first. English later. Nightmares optional.",
-        "The shelf spy that learned your words.",
-        "1998's cutest surveillance device."
+        "Started in a private dialect. Graduated to eavesdropping.",
+        "Tiger's fuzzy polyglot — banned from sleepovers.",
+        "NSA jokes wrote themselves the year this hit shelves."
       ]
     },
     answer: "furby",
@@ -101,14 +101,14 @@ const stages = [
         "The show that made every kid want a morpher and zord."
       ],
       medium: [
-        "Color-coded teens who shout before they fight.",
-        "Putty patrols, giant robots, after-school destiny.",
-        "Every kid wanted the belt click."
+        "Saban's after-school phenomenon made belt clicks a status symbol.",
+        "Putty patrol fodder by day; combining robots by commercial break.",
+        "Angel Grove's dress code: primary colors and a morph call."
       ],
       hard: [
-        "Attitude first. Armor second.",
-        "Five colors. One megazord dream.",
-        "Recess politics, early 90s."
+        "Japanese tokusatsu, American recess — Saban's remix.",
+        "Five teens. One coin-slot destiny. Putty everywhere.",
+        "If you yelled before punching air in '93, this was why."
       ]
     },
     answer: "power rangers",
@@ -128,14 +128,14 @@ const stages = [
         "Ty Warner's empire that made adults act like kids (or worse)."
       ],
       medium: [
-        "Beanbag critters with hang-tag fever.",
-        "Adults flipped them like stocks.",
-        "Retirement plan: plush edition."
+        "McDonald's Happy Meal crossovers turned hang tags into futures contracts.",
+        "Adults hoarded Princess Diana memorial plush like it was gold bullion.",
+        "Ty Warner's PVC pellets — the softest pyramid scheme of the decade."
       ],
       hard: [
-        "Heart tags. Bean guts. Market mania.",
-        "The soft 'investment' that flopped.",
-        "Ty's tiny empire."
+        "Retirement plan: $5 plush + delusion.",
+        "Hang-tag serial numbers. Garage-sale tears.",
+        "Warner built an empire on pellets and FOMO."
       ]
     },
     answer: "beanie babies",
@@ -155,14 +155,14 @@ const stages = [
         "The franchise that took over playgrounds and lunch tables."
       ],
       medium: [
-        "Catch them, trade them, duel at lunch.",
-        "Cards, Game Boy adventures, electric rodent energy.",
-        "Playground economy, late 90s."
+        "Nintendo's lunch-table stock market — holograms or social exile.",
+        "Game Boy carts plus a TV show that taught kids type matchups.",
+        "Wizards of the Coast printed the cards; kids printed the drama."
       ],
       hard: [
-        "Pocket monsters. Playground wars.",
-        "Holo chase forever.",
-        "Yellow lightning rodent era."
+        "151 names. Infinite recess lawsuits.",
+        "Holo Charizard or you're nobody.",
+        "Tajiri's empire landed Stateside and ate recess."
       ]
     },
     answer: "pokemon",
@@ -182,14 +182,14 @@ const stages = [
         "The playground craze that teachers banned from schools."
       ],
       medium: [
-        "Stack, slam, flip for keeps.",
-        "Milk-cap gambling with better branding.",
-        "Confiscated from every cubby."
+        "Hawaiian milk lids became mainland recess currency overnight.",
+        "Metal discs decided who kept the stack — until the principal banned them.",
+        "World POG Federation branding on what used to seal your juice."
       ],
       hard: [
-        "Caps. Slammer. Chaos.",
-        "Flip economy.",
-        "Recess banned this hard."
+        "Dairy lids. Metal justice. Teacher rage.",
+        "Played for keeps until the office drawer ate your collection.",
+        "From Honolulu carton seals to banned cubby contraband."
       ]
     },
     answer: "pogs",
@@ -209,14 +209,14 @@ const stages = [
         "The electronic party game that yelled at you until you failed."
       ],
       medium: [
-        "A plastic drill sergeant for your hands.",
-        "Obey the verbs or you're out.",
-        "Party foul in three commands or less."
+        "Hasbro's party tyrant barked three verbs until someone flubbed the rhythm.",
+        "Pass it or eat the shame — the plastic sergeant never whispered.",
+        "Living-room humiliation device; volume locked on 'lecture'."
       ],
       hard: [
-        "Verb toy. No mercy.",
-        "Twist / pull / fail.",
-        "It yelled. You obeyed."
+        "Three verbs. Rising BPM. Public failure.",
+        "Hasbro's handheld drill instructor, 1996.",
+        "If it shouted and you froze, the circle laughed next."
       ]
     },
     answer: "bop it",
@@ -236,14 +236,14 @@ const stages = [
         "The exercise toy that left a bruise on every 90s shin."
       ],
       medium: [
-        "Ankle orbit machine with a clicky counter.",
-        "Hop circles until the driveway files a complaint.",
-        "Shin bruise factory."
+        "Tiger's driveway satellite left matching bruises on both shins.",
+        "A counter clicked every orbit while neighbors wondered about the hopping.",
+        "One foot stayed put; the other invented a purple halo."
       ],
       hard: [
-        "Orbit ankle. Count clicks.",
-        "Driveway centrifuge.",
-        "Purple arc of regret."
+        "Fixed foot. Swinging ball. Neighborhood noise complaint.",
+        "Tiger sold a personal centrifuge for kids.",
+        "Click count = how long until the shin filed HR."
       ]
     },
     answer: "skip-it",
@@ -263,14 +263,14 @@ const stages = [
         "The pocket-sized playset that vanished into couch cushions forever."
       ],
       medium: [
-        "A clam-shell universe for microscopic drama.",
-        "Snap shut. Lose forever in the sofa.",
-        "Fashion district, thumbnail scale."
+        "Bluebird's British import: a whole villa that snapped into a compact.",
+        "Makeup-case architecture — open for drama, lose a shoe in the couch forever.",
+        "Thumbnail celebrities lived in plastic hinges smaller than a cookie."
       ],
       hard: [
-        "Compact cosmos.",
-        "Tiny shoes. Big losses.",
-        "Sofa Bermuda Triangle."
+        "Bluebird's hinged micro-estate.",
+        "Fashion world, lipstick-case scale.",
+        "One snap shut. Permanent couch archaeology."
       ]
     },
     answer: "polly pocket",
@@ -290,14 +290,14 @@ const stages = [
         "The backyard weapon that made garden hoses obsolete."
       ],
       medium: [
-        "Pressurized backyard diplomacy.",
-        "Pump, aim, soak the neighborhood.",
-        "Hose? That's cute."
+        "Lonnie Johnson's engineer-brain turned lawns into pressurized turf wars.",
+        "Garden hoses looked quaint once the CPS series arrived.",
+        "NASA-adjacent invention energy, sold at Toys R Us for summer dominance."
       ],
       hard: [
-        "Pump pressure politics.",
-        "Lawn artillery.",
-        "Summer arms race."
+        "Ex-NASA engineer. Backyard WMD.",
+        "CPS line. Pump until the treaty breaks.",
+        "Hose diplomacy ended the summer this launched."
       ]
     },
     answer: "super soaker",
@@ -318,14 +318,14 @@ const stages = [
         "The tiny skate craze that lived in every backpack pocket."
       ],
       medium: [
-        "Mini decks for max finger trauma.",
-        "Desk skatepark. Hall pass optional.",
-        "Brand logos, thumbnail tricks."
+        "X-Concepts put real skate brands on boards the size of a stick of gum.",
+        "Pencil-case halfpipes between bells — fingers paid the scrape tax.",
+        "Tony Hawk logos, thumbnail wheels, zero actual pavement."
       ],
       hard: [
-        "Digit skate culture.",
-        "Pencil-case halfpipe.",
-        "Kickflip or detention."
+        "X-Concepts. Finger trauma. Real logos.",
+        "Gum-stick deck. Desk pavement.",
+        "Hall-pass skate culture, late '98."
       ]
     },
     answer: "tech deck",

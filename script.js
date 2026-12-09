@@ -645,11 +645,11 @@ function showBrag(result, reason) {
     resetProgress();
   };
 
-  brag.classList.remove("hidden");
+  showOverlay(brag);
 }
 
 function closeBrag() {
-  document.getElementById("brag-modal").classList.add("hidden");
+  hideOverlay(document.getElementById("brag-modal"));
 }
 
 function init() {
@@ -738,6 +738,39 @@ function renderStages() {
   renderAisleMap();
 }
 
+let savedScrollY = 0;
+
+function showOverlay(modal) {
+  if (!modal) return;
+  if (!document.body.classList.contains("modal-open")) {
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.body.classList.add("modal-open");
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.position = "fixed";
+    document.body.style.width = "100%";
+  }
+  modal.classList.remove("hidden");
+  modal.scrollTop = 0;
+  requestAnimationFrame(() => {
+    modal.scrollTop = 0;
+  });
+}
+
+function hideOverlay(modal) {
+  if (!modal) return;
+  modal.classList.add("hidden");
+  const anyOpen = [...document.querySelectorAll(".modal")].some(
+    (el) => !el.classList.contains("hidden")
+  );
+  if (!anyOpen && document.body.classList.contains("modal-open")) {
+    document.body.classList.remove("modal-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.width = "";
+    window.scrollTo(0, savedScrollY);
+  }
+}
+
 function openStage(stage) {
   activeStageId = stage.id;
   const modal = document.getElementById("modal");
@@ -754,7 +787,7 @@ function openStage(stage) {
       <p><strong>Pick a level first!</strong></p>
       <p>Choose Easy, Medium, or Hard on the home screen, then open a card to start its timer.</p>
     `;
-    modal.classList.remove("hidden");
+    showOverlay(modal);
     return;
   }
 
@@ -765,7 +798,7 @@ function openStage(stage) {
       <p><strong>Hunt's over.</strong> You're out of lives.</p>
       <p>Hit <strong>RESET PROGRESS</strong> or <strong>PLAY AGAIN</strong> on the brag screen.</p>
     `;
-    modal.classList.remove("hidden");
+    showOverlay(modal);
     return;
   }
 
@@ -777,7 +810,7 @@ function openStage(stage) {
       <p>Clear all 11 regular aisles first. Then Aisle 12 opens with half the timer and double-speed clue drip.</p>
       <p>Progress: ${regularClearedCount()} / ${regularStages().length}</p>
     `;
-    modal.classList.remove("hidden");
+    showOverlay(modal);
     return;
   }
 
@@ -788,7 +821,7 @@ function openStage(stage) {
       <p><strong>ALREADY COLLECTED!</strong></p>
       <p>${stage.blurb}</p>
     `;
-    modal.classList.remove("hidden");
+    showOverlay(modal);
     return;
   }
 
@@ -823,16 +856,18 @@ function openStage(stage) {
     guessInput.addEventListener("keydown", (event) => {
       if (event.key === "Enter") checkAnswer(stage.id);
     });
-    guessInput.focus();
   }
 
-  modal.classList.remove("hidden");
+  showOverlay(modal);
   startCardTimer(stage);
+  // Focus after the overlay is pinned so mobile browsers don't scroll the page away.
+  setTimeout(() => guessInput?.focus({ preventScroll: true }), 50);
 }
 
 function closeModal() {
-  document.getElementById("modal").classList.add("hidden");
+  const modal = document.getElementById("modal");
   document.querySelector("#modal .modal-content")?.classList.remove("boss-modal");
+  hideOverlay(modal);
   stopCardTimer();
   activeStageId = null;
 }
